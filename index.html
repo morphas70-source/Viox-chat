@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080b16">
 <title>VIOX — Connect Beyond</title>
+<link rel="manifest" href="./manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -91,7 +92,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tool-btn{width:37px;height:37px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;color:#9da9c0;background:transparent}
 .tool-btn:hover{background:var(--soft);color:var(--pink2)}
 .send-btn{width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 5px 20px #f45caa40;transition:.2s}
-.send-btn:hover{transform:translateY(-2px)}
+.send-btn{hover{transform:translateY(-2px)}
 .composer-hint{text-align:right;font-size:9px;color:#687590;margin:7px 5px 0}
 .empty-chat{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--muted);max-width:340px;padding:25px}
 .empty-icon{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:32px;color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff20);border:1px solid #ffffff15}
@@ -107,8 +108,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .field{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
 .field label{font-size:10px;color:var(--muted);display:block;margin-bottom:8px;font-weight:700}
 .field input{width:100%;background:transparent;font-size:12px}
-.primary-btn,.danger-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:12px;margin-top:8px}
+.primary-btn,.danger-btn,.secondary-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:12px;margin-top:8px}
 .primary-btn{background:linear-gradient(120deg,var(--pink),var(--purple));color:white}
+.secondary-btn{background:#ffffff12;color:var(--text);border:1px solid var(--line)}
 .danger-btn{background:#ff55551a;color:#ff7777}
 .call-overlay{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:#080b18}
 .call-overlay.show{display:flex;animation:fadeIn .25s ease}
@@ -184,11 +186,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    <div class="composer-hint">ENTER TO SEND</div>
   </div>
   <aside class="drawer" id="profilePanel">
-   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">My Profile</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">Hiirubiruyou</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
    <div class="profile-cover"><div class="profile-big" id="myAvatarRight">V</div></div>
    <div class="profile-name" id="myNameRight">User</div><div class="profile-sub">● Account</div>
    <div class="field"><label>YOUR STATUS</label><input id="statusInput" maxlength="60" placeholder="What's on your mind?"></div>
    <button class="primary-btn" onclick="saveStatus()">Save Status</button>
+   <button class="secondary-btn" id="notifPermBtn" onclick="requestNotifPermissionManual()">Enable Notifications</button>
    <button class="danger-btn" onclick="doLogout()" style="margin-top:30px">Sign Out</button>
   </aside>
  </main>
@@ -252,6 +255,136 @@ document.addEventListener('click',e=>{ if(!e.target.closest('.context-menu'))ui(
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ ui('contextMenu').classList.remove('show'); closeModal('emojiModal'); } });
 window.replyMsg=()=>{ if(!selectedMsgId)return; replyData={ id:selectedMsgId, from:selectedMsgSender, text:selectedMsgText }; ui('replyText').textContent='Replying: '+selectedMsgText.slice(0,75); ui('replyPreview').style.display='block'; ui('messageInput').focus(); ui('contextMenu').classList.remove('show'); };
 window.cancelReply=()=>{ replyData=null; ui('replyPreview').style.display='none'; };
+
+/* ===================== PWA, NOTIFICATIONS & WEB AUDIO ===================== */
+let swRegistration = null;
+let audioCtx = null;
+let notifPromptAsked = false;
+
+function unlockAudioContext() {
+ const AudioCtx = window.AudioContext || window.webkitAudioContext;
+ if (!AudioCtx) return;
+ if (!audioCtx) audioCtx = new AudioCtx();
+ if (audioCtx.state === 'suspended') {
+  audioCtx.resume().catch(() => {});
+ }
+}
+
+document.addEventListener('pointerdown', unlockAudioContext, { passive: true });
+document.addEventListener('keydown', unlockAudioContext, { passive: true });
+
+window.playNotificationSound = function(kind = 'message') {
+ try {
+  unlockAudioContext();
+  if (!audioCtx || audioCtx.state !== 'running') return;
+  const now = audioCtx.currentTime;
+  const notes = kind === 'call' ? [660, 880, 660, 880] : [660, 880];
+  notes.forEach((freq, idx) => {
+   const osc = audioCtx.createOscillator();
+   const gain = audioCtx.createGain();
+   osc.type = 'sine';
+   const startAt = now + idx * 0.14;
+   const dur = kind === 'call' ? 0.11 : 0.14;
+   osc.frequency.setValueAtTime(freq, startAt);
+   gain.gain.setValueAtTime(0.001, startAt);
+   gain.gain.exponentialRampToValueAtTime(0.08, startAt + 0.02);
+   gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+   osc.connect(gain);
+   gain.connect(audioCtx.destination);
+   osc.start(startAt);
+   osc.stop(startAt + dur + 0.01);
+  });
+ } catch (e) {
+  console.warn('Web Audio sound skipped:', e);
+ }
+};
+
+function updateNotifButtonLabel() {
+ const btn = ui('notifPermBtn');
+ if (!btn) return;
+ if (!('Notification' in window)) {
+  btn.textContent = 'Notifications Unsupported';
+  btn.disabled = true;
+  return;
+ }
+ if (Notification.permission === 'granted') {
+  btn.textContent = 'Notifications Enabled ✓';
+ } else if (Notification.permission === 'denied') {
+  btn.textContent = 'Notifications Blocked in Browser';
+ } else {
+  btn.textContent = 'Enable Notifications';
+ }
+}
+
+async function promptNotificationPermissionOnce() {
+ if (!('Notification' in window)) return;
+ updateNotifButtonLabel();
+ if (Notification.permission === 'default' && !notifPromptAsked) {
+  notifPromptAsked = true;
+  try {
+   await Notification.requestPermission();
+  } catch (e) {
+   console.warn('Notification permission request failed:', e);
+  }
+  updateNotifButtonLabel();
+ }
+}
+
+window.requestNotifPermissionManual = async function() {
+ unlockAudioContext();
+ if (!('Notification' in window)) {
+  showToast('Notifications not supported on this browser');
+  return;
+ }
+ if (Notification.permission === 'granted') {
+  window.playNotificationSound('message');
+  showToast('Notifications already enabled');
+  return;
+ }
+ if (Notification.permission === 'denied') {
+  showToast('Allow notifications in browser site settings');
+  return;
+ }
+ const perm = await Notification.requestPermission();
+ updateNotifButtonLabel();
+ if (perm === 'granted') {
+  window.playNotificationSound('message');
+  showToast('Notifications enabled');
+ } else {
+  showToast('Notification permission not granted');
+ }
+};
+
+window.notifyUser = async function(title, body, kind = 'message') {
+ window.playNotificationSound(kind);
+ if (!('Notification' in window) || Notification.permission !== 'granted') return;
+ if (document.visibilityState === 'visible' && document.hasFocus()) return;
+ try {
+  if (swRegistration && swRegistration.showNotification) {
+   await swRegistration.showNotification(title, {
+    body,
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    vibrate: kind === 'call' ? [300, 120, 300] : [150, 80, 150]
+   });
+  } else {
+   new Notification(title, { body, icon: './icon-192.png' });
+  }
+ } catch (e) {
+  console.warn('System notification error:', e);
+ }
+};
+
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', async () => {
+  try {
+   swRegistration = await navigator.serviceWorker.register('./sw.js');
+  } catch (e) {
+   console.warn('Service worker registration failed:', e);
+  }
+  updateNotifButtonLabel();
+ });
+}
 </script>
 
 <script type="module">
@@ -264,12 +397,13 @@ let me=null, activeChatUid=null, activeChatId=null;
 let unsubMsgs=null, unsubTyping=null, unsubPresence=null, unsubIncomingList=null;
 let peers={}, presenceRef=null;
 const typingTimersByChat=new Map();
+const notifiedMsgIds=new Set();
+const notifiedCallIds=new Set();
 
 const CALL_TTL_MS = 60000;
 const STALE_SWEEP_MS = 30000;
 let staleSweepInterval = null;
 
-// Configure TURN_ENDPOINT on your backend to return { iceServers: [...] } with short-lived credentials.
 const TURN_ENDPOINT = '';
 const FALLBACK_ICE_SERVERS = [
  { urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }
@@ -294,6 +428,30 @@ async function getIceConfig(){
   console.warn('Falling back to STUN servers:', err);
  }
  return { iceServers: FALLBACK_ICE_SERVERS };
+}
+
+async function getMediaWithPermission(videoRequired){
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  showToast('HTTPS இணைப்பில் மட்டுமே Camera/Mic வேலை செய்யும்!');
+  throw new Error('MediaDevices unsupported or insecure context');
+ }
+ try {
+  return await navigator.mediaDevices.getUserMedia({
+   audio: true,
+   video: videoRequired ? { facingMode: 'user' } : false
+  });
+ } catch(err) {
+  if(err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'){
+   showToast('Browser Settings-ல் Camera & Mic அனுமதியை Allow செய்யவும்!');
+  } else if(err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError'){
+   showToast('Camera அல்லது Mic சாதனத்தில் இல்லை.');
+  } else if(err.name === 'NotReadableError'){
+   showToast('Camera/Mic வேறு செயலியில் பயன்பாட்டில் உள்ளது.');
+  } else {
+   showToast('Media பிழை: ' + (err.message || 'Permission denied'));
+  }
+  throw err;
+ }
 }
 
 let peerConnection=null, localStream=null, remoteStream=null;
@@ -338,6 +496,8 @@ onAuthStateChanged(auth, async user=>{
  }
  me={ uid:user.uid, name:user.displayName||'User', initial:(user.displayName||'U').charAt(0).toUpperCase() };
  $('myAvatarSide').textContent=me.initial; $('myAvatarRight').textContent=me.initial; $('myNameRight').textContent=me.name;
+
+ promptNotificationPermissionOnce();
 
  const profileSnap=await get(ref(db,'viox_new/users/'+me.uid));
  if(profileSnap.exists() && profileSnap.val().status) $('statusInput').value=profileSnap.val().status;
@@ -423,6 +583,7 @@ window.openChat=(uid,name)=>{
 
  const ids=[me.uid,uid].sort();
  activeChatId=ids[0]+'_'+ids[1];
+ const initialLoadTs = Date.now();
 
  $('topName').textContent=name; $('topAvatar').textContent=name.charAt(0).toUpperCase(); $('topStatus').textContent='● '+(peers[uid]?.status||'Online');
  $('composerWrap').style.display='block'; $('typingIndicator').style.display='none';
@@ -439,6 +600,10 @@ window.openChat=(uid,name)=>{
   }
   messages.forEach(([id,m])=>{
    const isMe=m.from===me.uid;
+   if(!isMe && (m.ts || 0) >= initialLoadTs - 1000 && !notifiedMsgIds.has(id)){
+    notifiedMsgIds.add(id);
+    window.notifyUser(name, safeText(m.text || 'New message'), 'message');
+   }
    const row=makeElement('div','msg-row'+(isMe?' mine':'')); const content=makeElement('div','msg-content');
    row.addEventListener('contextmenu',e=>{ window.showMenu(e,m.text||'',id,m.from||''); });
    let pressTimer=null;
@@ -467,6 +632,7 @@ window.deleteMsg=async()=>{
 };
 
 window.sendMessage=async()=>{
+ unlockAudioContext();
  const input=$('messageInput'); const message=input.value.trim();
  if(!message||!activeChatUid||!me)return;
  const chatId=activeChatId; const text=message; const reply=replyData;
@@ -500,10 +666,6 @@ window.doLogout=async()=>{
   location.href='login.html';
  }
 };
-
-/* ========================================================= */
-/* ================== REAL WEBRTC LOGIC ==================== */
-/* ========================================================= */
 
 function isCallBusy(){
  return Boolean(startingCall || currentCallId || incomingCallId || peerConnection);
@@ -545,15 +707,22 @@ function listenForIncomingCalls(){
    }
    if(c.receiver === me.uid && c.status === 'ringing' && !isStale && c.offer){
     incomingCallId = id;
+    currentCallId = id;
     isCaller = false;
     isVideoCall = (c.type === 'video');
 
-    $('incomingName').textContent = c.callerName || 'Someone';
-    $('incomingAv').textContent = (c.callerName || 'S').charAt(0).toUpperCase();
+    const callerName = c.callerName || 'Someone';
+    $('incomingName').textContent = callerName;
+    $('incomingAv').textContent = callerName.charAt(0).toUpperCase();
     $('incomingType').textContent = isVideoCall ? 'Incoming Video Call...' : 'Incoming Voice Call...';
     $('incomingCallModal').classList.add('show');
     window.incomingOffer = c.offer;
     attachIncomingCallWatcher(id);
+
+    if(!notifiedCallIds.has(id)){
+     notifiedCallIds.add(id);
+     window.notifyUser(callerName, isVideoCall ? 'Incoming Video Call' : 'Incoming Voice Call', 'call');
+    }
     break;
    }
   }
@@ -561,6 +730,7 @@ function listenForIncomingCalls(){
 }
 
 window.startCall = async (video) => {
+ unlockAudioContext();
  if(!me) return showToast('Sign in first');
  if(!activeChatUid) return showToast('Select a contact first');
  if(isCallBusy()) return showToast('Already in a call');
@@ -579,7 +749,7 @@ window.startCall = async (video) => {
 
  try {
   const iceConfig = await getIceConfig();
-  localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideoCall });
+  localStream = await getMediaWithPermission(isVideoCall);
 
   if(!currentCallId){
    localStream.getTracks().forEach(t => t.stop());
@@ -628,12 +798,12 @@ window.startCall = async (video) => {
 
   startingCall = false;
  } catch(err) {
-  showToast('Mic/Camera permission denied or call failed');
   cleanupCall({ notifyRemote:true });
  }
 };
 
 window.acceptCall = async () => {
+ unlockAudioContext();
  if(!incomingCallId || !window.incomingOffer || !me || peerConnection || startingCall) return;
 
  const callId = incomingCallId;
@@ -655,7 +825,7 @@ window.acceptCall = async () => {
 
  try {
   const iceConfig = await getIceConfig();
-  localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideoCall });
+  localStream = await getMediaWithPermission(isVideoCall);
 
   if(!currentCallId){
    localStream.getTracks().forEach(t => t.stop());
@@ -691,7 +861,6 @@ window.acceptCall = async () => {
 
   startingCall = false;
  } catch(err) {
-  showToast('Failed to accept call');
   cleanupCall({ notifyRemote:true });
  }
 };
