@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VIOX | Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{min-height:100vh;background:#080b19;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:400px;background:#15152d;padding:35px 25px;border-radius:24px;border:1px solid #ffffff15;box-shadow:0 20px 50px #0008}
+.logo{font-size:32px;font-weight:900;text-align:center;margin-bottom:25px;letter-spacing:3px}
+.logo span{color:#a58aff}
+h2{font-size:22px;margin-bottom:20px;text-align:center}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff20;background:#090d1d;color:#fff;margin-bottom:15px;outline:none}
+input:focus{border-color:#9165ff}
+button{width:100%;padding:15px;border-radius:12px;border:0;background:linear-gradient(110deg,#8952f5,#397eff);color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+button:disabled{opacity:0.6;cursor:wait}
+.link{text-align:center;margin-top:20px;font-size:13px;color:#aaa}
+.link a{color:#b99cff;cursor:pointer;text-decoration:none;font-weight:bold}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272044;padding:12px 20px;border-radius:10px;font-size:14px;display:none;border:1px solid #9675ff}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">VIOX<span>.</span></div>
+  
+  <!-- LOGIN FORM -->
+  <div id="loginView">
+    <h2>Welcome Back</h2>
+    <input type="email" id="email" placeholder="Email" autocomplete="email">
+    <input type="password" id="pass" placeholder="Password" autocomplete="current-password">
+    <button id="loginBtn" onclick="doLogin()">Sign In</button>
+    <div class="link">Don't have an account? <a onclick="toggleView('signup')">Create Account</a></div>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div id="signupView" style="display:none">
+    <h2>Create Account</h2>
+    <input type="text" id="suName" placeholder="Username" maxlength="20">
+    <input type="email" id="suEmail" placeholder="Email" autocomplete="email">
+    <input type="password" id="suPass" placeholder="Password (min 6 chars)" autocomplete="new-password">
+    <button id="signupBtn" onclick="doSignup()">Sign Up</button>
+    <div class="link">Already have an account? <a onclick="toggleView('login')">Sign In</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { auth, db } from './firebase-config.js';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { ref, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); };
+
+function toggleView(view) {
+  $('loginView').style.display = view === 'login' ? 'block' : 'none';
+  $('signupView').style.display = view === 'signup' ? 'block' : 'none';
+}
+
+// Redirect if already logged in
+onAuthStateChanged(auth, u => { if(u) location.href = 'index.html'; });
+
+window.doLogin = async () => {
+  const email = $('email').value.trim(), pass = $('pass').value;
+  if(!email || !pass) return toast('Fill all fields');
+  $('loginBtn').disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    location.href = 'index.html';
+  } catch(e) {
+    toast(e.message.replace('Firebase: ', ''));
+  }
+  $('loginBtn').disabled = false;
+};
+
+window.doSignup = async () => {
+  const name = $('suName').value.trim(), email = $('suEmail').value.trim(), pass = $('suPass').value;
+  if(!name || !email || !pass) return toast('Fill all fields');
+  if(pass.length < 6) return toast('Password min 6 chars');
+  $('signupBtn').disabled = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await set(ref(db, 'viox_new/users/' + cred.user.uid), {
+      name: name, email: email, createdAt: serverTimestamp()
+    });
+    location.href = 'index.html';
+  } catch(e) {
+    toast(e.message.replace('Firebase: ', ''));
+  }
+  $('signupBtn').disabled = false;
+};
+</script>
+</body>
+</html>
