@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tool-btn{width:37px;height:37px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;color:#9da9c0;background:transparent}
 .tool-btn:hover{background:var(--soft);color:var(--pink2)}
 .send-btn{width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 5px 20px #f45caa40;transition:.2s}
-.send-btn{hover{transform:translateY(-2px)}
+.send-btn:hover{transform:translateY(-2px)}
 .composer-hint{text-align:right;font-size:9px;color:#687590;margin:7px 5px 0}
 .empty-chat{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--muted);max-width:340px;padding:25px}
 .empty-icon{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:32px;color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff20);border:1px solid #ffffff15}
@@ -186,7 +186,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    <div class="composer-hint">ENTER TO SEND</div>
   </div>
   <aside class="drawer" id="profilePanel">
-   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">Hiirubiruyou</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">My Profile</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
    <div class="profile-cover"><div class="profile-big" id="myAvatarRight">V</div></div>
    <div class="profile-name" id="myNameRight">User</div><div class="profile-sub">● Account</div>
    <div class="field"><label>YOUR STATUS</label><input id="statusInput" maxlength="60" placeholder="What's on your mind?"></div>
@@ -404,6 +404,7 @@ const CALL_TTL_MS = 60000;
 const STALE_SWEEP_MS = 30000;
 let staleSweepInterval = null;
 
+// Configure TURN_ENDPOINT on your backend to return { iceServers: [...] } with short-lived credentials.
 const TURN_ENDPOINT = '';
 const FALLBACK_ICE_SERVERS = [
  { urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }
