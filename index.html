@@ -2,139 +2,927 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>VIOX | Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b16">
+<title>VIOX — Connect Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#080b19;color:#f5f3ff;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-.header{padding:15px 20px;background:#111326;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo span{color:#a58aff}
-.btn{padding:8px 15px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:bold;cursor:pointer}
-.main{flex:1;display:flex;overflow:hidden}
-.sidebar{width:280px;background:#0d1024;border-right:1px solid #ffffff15;display:flex;flex-direction:column;overflow-y:auto}
-.sidebar h3{padding:15px;font-size:12px;color:#8b62ff;letter-spacing:1px;border-bottom:1px solid #ffffff10}
-.user-item{padding:12px 15px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid #ffffff05;transition:0.2s}
-.user-item:hover{background:#ffffff08}.user-item.active{background:#8b62ff20;border-left:3px solid #8b62ff}
-.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#854cff,#328bff);display:grid;place-items:center;font-weight:bold;font-size:14px;color:#fff}
-.u-info h4{font-size:14px}.u-info p{font-size:10px;color:#38e49c}
-.chat-area{flex:1;display:flex;flex-direction:column;background:#0b0e1e}
-.chat-header{padding:15px;background:#111326;border-bottom:1px solid #ffffff15;font-weight:bold;display:flex;align-items:center;gap:10px}
-.messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;word-break:break-word}
-.msg.me{align-self:flex-end;background:#8b62ff;color:#fff;border-bottom-right-radius:2px}
-.msg.them{align-self:flex-start;background:#20223d;border-bottom-left-radius:2px}
-.input-area{padding:12px;background:#111326;display:flex;gap:10px}
-.input-area input{flex:1;padding:14px;border-radius:10px;border:1px solid #ffffff15;background:#090d1d;color:#fff;outline:none}
-.input-area button{padding:0 20px;border-radius:10px;border:0;background:#8b62ff;color:#fff;font-weight:bold;cursor:pointer}
-.empty-state{flex:1;display:flex;align-items:center;justify-content:center;color:#9296b2;font-size:14px;text-align:center;padding:20px}
-@media(max-width:600px){.main{flex-direction:column}.sidebar{width:100%;height:40%}.chat-area{height:60%}}
+:root{--bg:#080b16;--side:#0c1120;--panel:#10182a;--panel2:#151f35;--card:#1a2740;--pink:#f45caa;--pink2:#ff91ca;--purple:#9c83ff;--blue:#6f91ff;--green:#4de0ae;--red:#ff617b;--text:#f5f4ff;--muted:#8995ae;--line:#ffffff12;--soft:#f45caa18;--shadow:0 25px 80px #0008;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit;color:inherit;border:0;outline:0}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.app{width:100%;height:100dvh;display:grid;grid-template-columns:72px 320px minmax(0,1fr);max-width:1900px;margin:auto;overflow:hidden;background:var(--bg)}
+.sidebar{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:20px 9px;z-index:5}
+.brand{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font:800 26px Outfit;color:white;background:linear-gradient(140deg,var(--pink),var(--purple),var(--blue));box-shadow:0 8px 30px #a05cff40;margin-bottom:34px}
+.nav-list{display:flex;flex-direction:column;gap:12px;width:100%;align-items:center}
+.nav-btn{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;color:#7f8aa5;background:transparent;transition:.25s;position:relative}
+.nav-btn i{font-size:17px}
+.nav-btn:hover,.nav-btn.active{color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff17)}
+.nav-btn.active:before{content:"";position:absolute;left:-10px;width:3px;height:22px;background:var(--pink);border-radius:5px}
+.nav-spacer{flex:1}
+.side-profile{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));border:2px solid #ffffff30;font-weight:800;cursor:pointer}
+.side-caption{font-size:9px;color:var(--muted);margin-top:6px;letter-spacing:1px}
+.contacts{background:#0d1424;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.contact-head{padding:25px 21px 18px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink2);text-transform:uppercase;font-weight:800}
+.heading-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.heading-row h1{font:700 28px Outfit;letter-spacing:-.7px}
+.icon-btn{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#b7c0d4;background:#ffffff09;border:1px solid var(--line);transition:.2s}
+.search{margin:0 17px 15px;padding:0 13px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.search i{font-size:13px;color:var(--muted)}
+.search input{width:100%;padding:13px 0;background:transparent;font-size:12px}
+.contact-list{flex:1;overflow-y:auto;padding:0 10px 20px}
+.contact-list::-webkit-scrollbar,.chat-scroll::-webkit-scrollbar{width:5px}
+.contact-list::-webkit-scrollbar-thumb,.chat-scroll::-webkit-scrollbar-thumb{background:#ffffff1c;border-radius:10px}
+.list-caption{padding:14px 12px 10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.contact{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;margin-bottom:4px;cursor:pointer;border:1px solid transparent;transition:.2s}
+.contact:hover,.contact.active{background:linear-gradient(100deg,#f45caa18,#9c83ff0e)}
+.contact.active{border-color:#f45caa35}
+.avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:white;font-weight:800;background:linear-gradient(135deg,#e96cae,#8179e8);position:relative}
+.online-dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #0d1424}
+.c-info{flex:1;min-width:0}
+.c-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-msg{font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.no-contacts{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
+.main{min-width:0;height:100dvh;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 85% 0%,#632c6825,transparent 38%),radial-gradient(ellipse at 0% 100%,#243f7422,transparent 42%),var(--bg)}
+.topbar{height:76px;flex-shrink:0;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1020e8;backdrop-filter:blur(20px);z-index:4}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.top-avatar{width:43px;height:43px}
+.top-name{font:700 15px Outfit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-status{font-size:10px;color:var(--green);margin-top:4px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-action{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#b9c4d9;background:#ffffff08;border:1px solid var(--line);transition:.2s}
+.top-action:hover{color:var(--pink2);background:var(--soft)}
+.mobile-back{display:none}
+.top-divider{height:24px;width:1px;background:var(--line);margin:0 4px}
+.system-widget{display:flex;align-items:center;gap:13px;padding:8px 14px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;margin-right:5px}
+.sys-item{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#cbd1e0}
+.battery-bar{width:25px;height:12px;border:1.5px solid #cbd1e0;border-radius:3px;padding:1px;position:relative}
+.battery-bar:after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:6px;background:#cbd1e0;border-radius:0 2px 2px 0}
+.battery-fill{height:100%;width:80%;background:var(--green);border-radius:1px}
+.chat-scroll{flex:1;overflow-y:auto;padding:25px clamp(15px,4vw,55px);display:flex;flex-direction:column;min-height:0;scroll-behavior:smooth}
+.date-divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:8px 0 25px}
+.date-divider:before,.date-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.msg-row{display:flex;gap:9px;margin-bottom:16px;max-width:78%;animation:rise .22s ease}
+.msg-row.mine{margin-left:auto;flex-direction:row-reverse}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg-content{min-width:0;max-width:100%}
+.msg-bubble{padding:13px 16px;background:#1a2740;border:1px solid #ffffff0e;border-radius:17px 17px 17px 5px;font-size:13px;line-height:1.65;color:#eeeefa;overflow-wrap:anywhere;white-space:pre-wrap}
+.mine .msg-bubble{background:linear-gradient(135deg,#e94e9c,#9866e8);border:0;border-radius:17px 17px 5px 17px;color:white;box-shadow:0 8px 25px #b94b9b22}
+.msg-meta{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px;font-size:9px;color:var(--muted)}
+.tick{color:var(--pink2)}
+.quote-box{padding:8px 10px;margin-bottom:7px;border-left:3px solid var(--pink2);border-radius:8px;background:#ffffff0d;font-size:11px;color:#c6c9d9;max-width:100%;overflow-wrap:anywhere}
+.quote-box b{display:block;color:var(--pink2);margin-bottom:3px;font-size:10px}
+.typing-indicator{display:none;padding:0 30px 12px;color:var(--pink2);font-size:11px;font-weight:600;flex-shrink:0}
+.typing-dots{display:inline-flex;gap:4px;margin-left:5px}
+.typing-dots span{width:5px;height:5px;background:var(--pink);border-radius:50%;animation:blink 1.3s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.composer-wrap{padding:12px clamp(15px,4vw,55px) 18px;flex-shrink:0}
+.reply-preview{display:none;padding:10px 13px;margin-bottom:8px;background:#182239;border-left:3px solid var(--pink);border-radius:10px;font-size:11px;color:var(--muted)}
+.reply-preview button{float:right;background:transparent;color:var(--pink2)}
+.composer{display:flex;align-items:flex-end;gap:7px;padding:9px 10px;border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(135deg,#182239,#141c30);box-shadow:0 12px 35px #0005}
+.composer textarea{flex:1;min-width:0;resize:none;max-height:110px;min-height:38px;padding:10px 5px;background:transparent;font-size:13px;line-height:1.5}
+.tool-btn{width:37px;height:37px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;color:#9da9c0;background:transparent}
+.tool-btn:hover{background:var(--soft);color:var(--pink2)}
+.send-btn{width:42px;height:42px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 5px 20px #f45caa40;transition:.2s}
+.send-btn:hover{transform:translateY(-2px)}
+.composer-hint{text-align:right;font-size:9px;color:#687590;margin:7px 5px 0}
+.empty-chat{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--muted);max-width:340px;padding:25px}
+.empty-icon{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:32px;color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff20);border:1px solid #ffffff15}
+.empty-chat h2{font:700 23px Outfit;color:var(--text)}
+.drawer{position:absolute;right:-390px;top:0;width:350px;height:100%;background:#111a2d;border-left:1px solid var(--line);z-index:30;transition:.3s ease;padding:23px;overflow-y:auto;box-shadow:var(--shadow)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawer-title{font:700 20px Outfit;margin-top:4px}
+.profile-cover{height:115px;border-radius:18px;background:linear-gradient(120deg,#f45caa,#9c83ff,#557de8);position:relative;margin-bottom:48px}
+.profile-big{width:82px;height:82px;border-radius:50%;position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink2),var(--purple));border:5px solid #111a2d;display:grid;place-items:center;font:800 28px Outfit}
+.profile-name{text-align:center;font:700 22px Outfit}
+.profile-sub{text-align:center;color:var(--green);font-size:11px;margin:6px 0 25px}
+.field{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
+.field label{font-size:10px;color:var(--muted);display:block;margin-bottom:8px;font-weight:700}
+.field input{width:100%;background:transparent;font-size:12px}
+.primary-btn,.danger-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:12px;margin-top:8px}
+.primary-btn{background:linear-gradient(120deg,var(--pink),var(--purple));color:white}
+.danger-btn{background:#ff55551a;color:#ff7777}
+.call-overlay{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:#080b18}
+.call-overlay.show{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#000;display:none}
+#localVideo{position:absolute;top:20px;right:20px;width:110px;height:150px;object-fit:cover;border-radius:16px;border:2px solid #ffffff30;z-index:5;box-shadow:0 10px 20px #0008;background:#111;transform:scaleX(-1);display:none}
+.call-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;pointer-events:none;}
+.call-label{font-size:10px;letter-spacing:3px;color:var(--pink2);font-weight:800;margin-bottom:35px}
+.call-avatar{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;font:800 45px Outfit;box-shadow:0 0 0 12px #ffffff08;animation:pulse 1.8s infinite;margin-bottom:22px}
+@keyframes pulse{50%{box-shadow:0 0 0 25px #f45caa08}}
+.call-name{font:800 29px Outfit;margin-bottom:8px}
+.call-status{font-size:12px;color:var(--muted)}
+.call-timer{font-size:16px;color:var(--green);font-weight:700;margin-top:12px}
+.call-actions{position:absolute;bottom:40px;z-index:10;display:flex;gap:22px}
+.call-btn{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:white;background:#ffffff16;transition:.2s;backdrop-filter:blur(10px)}
+.call-btn.active{background:white;color:#10182a}
+.call-btn.end{background:#ff4d63;box-shadow:0 10px 30px #ff4d6350}
+.overlay{display:none;position:fixed;inset:0;background:#030511c9;backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{width:min(420px,100%);background:#151f35;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow);animation:rise .2s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.modal-option{min-height:65px;border-radius:14px;background:#ffffff08;border:1px solid var(--line);display:grid;place-items:center;font-size:24px}
+.modal-option:hover{background:var(--soft);border-color:#f45caa55}
+.context-menu{display:none;position:fixed;z-index:150;background:#1a2740;border:1px solid var(--line);border-radius:13px;padding:6px;min-width:180px;box-shadow:var(--shadow)}
+.context-menu.show{display:block}
+.context-menu button{width:100%;padding:11px;border-radius:8px;text-align:left;font-size:11px;color:#d8d9e7;background:transparent}
+.context-menu button:hover{background:var(--soft);color:var(--pink2)}
+.context-menu button i{width:22px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:linear-gradient(120deg,var(--pink),var(--purple));padding:12px 20px;border-radius:12px;color:white;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 10px 30px #0006}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){.app{grid-template-columns:65px 275px minmax(0,1fr)}.topbar{padding:0 14px}.system-widget{gap:8px;padding:7px 10px}}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.contacts{height:100dvh;border:0}.main{display:none;position:fixed;inset:0;width:100%;height:100dvh;z-index:60}body.chat-open .main{display:flex}body.chat-open .contacts{display:none}.mobile-back{display:grid;width:35px;height:35px;border-radius:11px;place-items:center;background:#ffffff0c;margin-right:2px}.system-widget{display:none}.topbar{height:66px;padding:0 11px}.chat-scroll{padding:17px 12px}.msg-row{max-width:90%}.composer-wrap{padding:9px 10px 13px}.drawer{width:100%;right:-100%;z-index:80}}
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="logo">VIOX<span>.</span></div>
-  <button class="btn" onclick="logout()">Logout</button>
-</div>
-<div class="main">
-  <div class="sidebar">
-    <h3>PEOPLE ONLINE</h3>
-    <div id="userList"></div>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand">V</div>
+  <nav class="nav-list"><button class="nav-btn active"><i class="fa-regular fa-comments"></i></button></nav>
+  <div class="nav-spacer"></div>
+  <div style="text-align:center"><div class="side-profile" id="myAvatarSide" onclick="toggleProfile()">V</div></div>
+ </aside>
+ <aside class="contacts">
+  <div class="contact-head"><div class="eyebrow">YOUR WORLD ✦</div><div class="heading-row"><h1>Messages</h1></div></div>
+  <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" placeholder="Search people..." oninput="filterContacts()"></div>
+  <div class="contact-list" id="contactList"><div class="list-caption">ONLINE CONTACTS</div><div class="no-contacts">Connecting to VIOX...</div></div>
+ </aside>
+ <main class="main" id="mainChat">
+  <header class="topbar">
+   <div class="top-left">
+    <button class="mobile-back" onclick="backToContacts()"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="avatar top-avatar" id="topAvatar">?</div>
+    <div style="min-width:0"><div class="top-name" id="topName">Welcome to VIOX</div><div class="top-status" id="topStatus">✦ Select a contact</div></div>
+   </div>
+   <div class="top-actions">
+    <div class="system-widget"><div class="sys-item" id="sysTime">--:--</div><div class="sys-item"><div class="battery-bar"><div class="battery-fill" id="batFill"></div></div><span id="batText">--%</span></div></div>
+    <button class="top-action" onclick="startCall(false)"><i class="fa-solid fa-phone"></i></button>
+    <button class="top-action" onclick="startCall(true)"><i class="fa-solid fa-video"></i></button>
+    <div class="top-divider"></div>
+    <button class="top-action" onclick="toggleProfile()"><i class="fa-regular fa-user"></i></button>
+   </div>
+  </header>
+  <section class="chat-scroll" id="chatScroll"><div class="empty-chat"><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h2>Welcome to VIOX</h2><p>Select an online contact to start chatting.</p></div></section>
+  <div class="typing-indicator" id="typingIndicator">Typing <div class="typing-dots"><span></span><span></span><span></span></div></div>
+  <div class="composer-wrap" id="composerWrap" style="display:none">
+   <div class="reply-preview" id="replyPreview"><span id="replyText">Replying...</span><button onclick="cancelReply()"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="composer">
+    <button class="tool-btn" onclick="openEmoji()"><i class="fa-regular fa-face-smile"></i></button>
+    <textarea id="messageInput" rows="1" maxlength="1000" placeholder="Write something lovely..." oninput="handleTyping();autoResize(this)" onkeydown="handleEnter(event)"></textarea>
+    <button class="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+   </div>
+   <div class="composer-hint">ENTER TO SEND</div>
   </div>
-  <div class="chat-area" id="chatArea">
-    <div class="empty-state" id="emptyState">Select a user to start chatting</div>
-    <div id="activeChat" style="display:none;flex-direction:column;height:100%">
-      <div class="chat-header" id="chatHeaderName">User</div>
-      <div class="messages" id="msgList"></div>
-      <div class="input-area">
-        <input id="msgInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
-        <button onclick="sendMsg()">Send</button>
-      </div>
-    </div>
-  </div>
+  <aside class="drawer" id="profilePanel">
+   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">My Profile</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="profile-cover"><div class="profile-big" id="myAvatarRight">V</div></div>
+   <div class="profile-name" id="myNameRight">User</div><div class="profile-sub">● Account</div>
+   <div class="field"><label>YOUR STATUS</label><input id="statusInput" maxlength="60" placeholder="What's on your mind?"></div>
+   <button class="primary-btn" onclick="saveStatus()">Save Status</button>
+   <button class="danger-btn" onclick="doLogout()" style="margin-top:30px">Sign Out</button>
+  </aside>
+ </main>
 </div>
+
+<div class="call-overlay" id="callOverlay">
+ <video id="remoteVideo" autoplay playsinline></video>
+ <video id="localVideo" autoplay playsinline muted></video>
+ <div class="call-content" id="callContentUI">
+  <div class="call-label" id="callTypeLabel">VIOX CONNECT</div>
+  <div class="call-avatar" id="callAv">?</div>
+  <div class="call-name" id="callName">User</div>
+  <div class="call-status" id="callStatus">Calling...</div>
+  <div class="call-timer" id="callTimer">00:00</div>
+ </div>
+ <div class="call-actions" id="callActionBtns">
+  <button class="call-btn" id="muteBtn" onclick="toggleMute()"><i class="fa-solid fa-microphone"></i></button>
+  <button class="call-btn end" onclick="endCall()"><i class="fa-solid fa-phone-slash"></i></button>
+  <button class="call-btn" id="camBtn" onclick="toggleCam()"><i class="fa-solid fa-video"></i></button>
+ </div>
+</div>
+
+<div class="overlay" id="incomingCallModal">
+ <div class="modal" style="text-align:center">
+  <div class="call-avatar" id="incomingAv" style="margin:0 auto 20px;animation:pulse 1.5s infinite">?</div>
+  <h2 id="incomingName" style="font:800 24px Outfit;margin-bottom:5px">User</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:25px" id="incomingType">Incoming Call...</p>
+  <div style="display:flex;gap:15px;justify-content:center">
+   <button onclick="rejectCall()" style="width:60px;height:60px;border-radius:50%;background:#ff4d63;color:white;font-size:24px"><i class="fa-solid fa-phone-slash"></i></button>
+   <button onclick="acceptCall()" style="width:60px;height:60px;border-radius:50%;background:var(--green);color:white;font-size:24px;animation:pulse 1s infinite"><i class="fa-solid fa-phone"></i></button>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="emojiModal" onclick="overlayClose(event,'emojiModal')">
+ <div class="modal"><div class="modal-head"><h2>Choose emoji</h2><button class="icon-btn" onclick="closeModal('emojiModal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-grid" id="emojiGrid"></div></div>
+</div>
+
+<div class="context-menu" id="contextMenu">
+ <button onclick="replyMsg()"><i class="fa-solid fa-reply"></i> Reply</button>
+ <button onclick="deleteMsg()" style="color:#ff7d8e"><i class="fa-regular fa-trash-can"></i> Delete for everyone</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ui=id=>document.getElementById(id);
+let selectedMsgText='', selectedMsgId=null, selectedMsgSender=null, replyData=null;
+window.activeChatName='';
+window.showToast=msg=>{ const t=ui('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500); };
+window.toggleProfile=()=>ui('profilePanel').classList.toggle('open');
+window.backToContacts=()=>document.body.classList.remove('chat-open');
+window.closeModal=id=>ui(id).classList.remove('show');
+window.overlayClose=(e,id)=>{if(e.target.id===id)closeModal(id)};
+function updateClock(){ ui('sysTime').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
+updateClock(); setInterval(updateClock,1000);
+if(navigator.getBattery){ navigator.getBattery().then(b=>{ const update=()=>{ const l=Math.round(b.level*100); ui('batFill').style.width=l+'%'; ui('batFill').style.background=l<20?'#ff617b':'var(--green)'; ui('batText').textContent=l+'%'; }; update(); b.addEventListener('levelchange',update); }); }
+window.autoResize=el=>{ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; };
+window.openEmoji=()=>{ const emojis=['😀','😂','🥰','😍','😘','😊','😉','❤️','💕','💖','🔥','👍','🙏','✨','🎉','😎','🤗','🥺','💯','🌹','👏','🙌','💜','🌸']; const grid=ui('emojiGrid'); grid.replaceChildren(); emojis.forEach(e=>{ const b=document.createElement('button'); b.className='modal-option'; b.type='button'; b.textContent=e; b.onclick=()=>{ const inp=ui('messageInput'); inp.value+=e; inp.focus(); autoResize(inp); closeModal('emojiModal'); }; grid.appendChild(b); }); ui('emojiModal').classList.add('show'); };
+window.showMenu=(e,text,id,sender)=>{ e.preventDefault(); selectedMsgText=text; selectedMsgId=id; selectedMsgSender=sender; const menu=ui('contextMenu'); menu.style.left=Math.max(8,Math.min(e.clientX,window.innerWidth-195))+'px'; menu.style.top=Math.max(8,Math.min(e.clientY,window.innerHeight-155))+'px'; menu.classList.add('show'); };
+document.addEventListener('click',e=>{ if(!e.target.closest('.context-menu'))ui('contextMenu').classList.remove('show'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ ui('contextMenu').classList.remove('show'); closeModal('emojiModal'); } });
+window.replyMsg=()=>{ if(!selectedMsgId)return; replyData={ id:selectedMsgId, from:selectedMsgSender, text:selectedMsgText }; ui('replyText').textContent='Replying: '+selectedMsgText.slice(0,75); ui('replyPreview').style.display='block'; ui('messageInput').focus(); ui('contextMenu').classList.remove('show'); };
+window.cancelReply=()=>{ replyData=null; ui('replyPreview').style.display='none'; };
+</script>
 
 <script type="module">
-import { auth, db } from './firebase-config.js';
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { ref, set, push, onValue, onDisconnect, remove, serverTimestamp, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import {auth,db} from './firebase-config.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { ref,set,push,onValue,onChildAdded,onDisconnect,get,update,remove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
-const $ = id => document.getElementById(id);
-let me = null, activeChatUid = null, activeChatId = null, unsubMsgs = null;
-let peers = {};
+const $=id=>document.getElementById(id);
+let me=null, activeChatUid=null, activeChatId=null;
+let unsubMsgs=null, unsubTyping=null, unsubPresence=null, unsubIncomingList=null;
+let peers={}, presenceRef=null;
+const typingTimersByChat=new Map();
 
-onAuthStateChanged(auth, async user => {
-  if (!user) return location.href = 'login.html';
-  me = { uid: user.uid, name: user.displayName || 'User' };
-  me.initial = me.name.charAt(0).toUpperCase();
-  
-  // Presence Setup
-  const presRef = ref(db, 'viox_new/presence/' + me.uid);
-  onValue(ref(db, '.info/connected'), snap => {
-    if (snap.val() === true) {
-      onDisconnect(presRef).set({ name: me.name, online: false });
-      set(presRef, { name: me.name, online: true });
-    }
+const CALL_TTL_MS = 60000;
+const STALE_SWEEP_MS = 30000;
+let staleSweepInterval = null;
+
+// Configure TURN_ENDPOINT on your backend to return { iceServers: [...] } with short-lived credentials.
+const TURN_ENDPOINT = '';
+const FALLBACK_ICE_SERVERS = [
+ { urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }
+];
+
+async function getIceConfig(){
+ if(!TURN_ENDPOINT){
+  return { iceServers: FALLBACK_ICE_SERVERS };
+ }
+ try {
+  const token = auth.currentUser ? await auth.currentUser.getIdToken() : '';
+  const resp = await fetch(TURN_ENDPOINT, {
+   method: 'GET',
+   headers: token ? { Authorization: `Bearer ${token}` } : {}
   });
-
-  // Listen to online users
-  onValue(ref(db, 'viox_new/presence'), snap => {
-    peers = snap.val() || {};
-    renderUsers();
-  });
-});
-
-function renderUsers() {
-  let html = '';
-  Object.keys(peers).forEach(uid => {
-    const p = peers[uid];
-    if (!p.online || uid === me.uid) return;
-    const active = activeChatUid === uid ? 'active' : '';
-    html += `
-      <div class="user-item ${active}" onclick="openChat('${uid}', '${p.name}')">
-        <div class="avatar">${p.name.charAt(0).toUpperCase()}</div>
-        <div class="u-info"><h4>${p.name}</h4><p>● Online</p></div>
-      </div>`;
-  });
-  $('userList').innerHTML = html || '<div style="padding:15px;font-size:12px;color:#666">No one else is online</div>';
+  if(!resp.ok) throw new Error('TURN token request failed');
+  const payload = await resp.json();
+  if(Array.isArray(payload.iceServers) && payload.iceServers.length > 0){
+   return { iceServers: payload.iceServers };
+  }
+ } catch(err) {
+  console.warn('Falling back to STUN servers:', err);
+ }
+ return { iceServers: FALLBACK_ICE_SERVERS };
 }
 
-window.openChat = (uid, name) => {
-  activeChatUid = uid;
-  const ids = [me.uid, uid].sort();
-  activeChatId = ids[0] + '_' + ids[1];
-  
-  $('emptyState').style.display = 'none';
-  $('activeChat').style.display = 'flex';
-  $('chatHeaderName').textContent = name;
-  renderUsers();
+let peerConnection=null, localStream=null, remoteStream=null;
+let currentCallId=null, incomingCallId=null, isCaller=false, isVideoCall=false;
+let startingCall=false, cleaningUpCall=false;
+let pendingRemoteCandidates=[];
+let processedRemoteCandidates=new Set();
+let callUnsubs=[];
+let callSec=0, callTimerInterval=null, isTimerRunning=false;
+let incomingCallUnsub=null, callTimeout=null;
+let remoteAudioEl=null;
 
-  if (unsubMsgs) unsubMsgs();
-  $('msgList').innerHTML = '';
-  
-  unsubMsgs = onValue(ref(db, 'viox_new/chats/' + activeChatId), snap => {
-    const data = snap.val() || {};
-    const msgs = Object.values(data).sort((a,b) => a.ts - b.ts);
-    $('msgList').innerHTML = msgs.map(m => `
-      <div class="msg ${m.from === me.uid ? 'me' : 'them'}">${m.text}</div>
-    `).join('');
-    $('msgList').scrollTop = $('msgList').scrollHeight;
-  });
+function ensureRemoteAudio(){
+ if(!remoteAudioEl){
+  remoteAudioEl=document.createElement('audio');
+  remoteAudioEl.autoplay=true;
+  remoteAudioEl.playsInline=true;
+  document.body.appendChild(remoteAudioEl);
+ }
+ return remoteAudioEl;
+}
+
+function safeText(value){ return String(value??''); }
+function makeElement(tag,className,text){ const el=document.createElement(tag); if(className)el.className=className; if(text!==undefined)el.textContent=safeText(text); return el; }
+
+function clearChatTypingTimer(chatId, resetRemoteState=false){
+ if(!chatId) return;
+ if(typingTimersByChat.has(chatId)){
+  clearTimeout(typingTimersByChat.get(chatId));
+  typingTimersByChat.delete(chatId);
+ }
+ if(resetRemoteState && me){
+  set(ref(db,'viox_new/typing/'+chatId+'/'+me.uid), false).catch(()=>{});
+ }
+}
+
+onAuthStateChanged(auth, async user=>{
+ if(!user){
+  cleanupCall({ notifyRemote:false });
+  location.href='login.html';
+  return;
+ }
+ me={ uid:user.uid, name:user.displayName||'User', initial:(user.displayName||'U').charAt(0).toUpperCase() };
+ $('myAvatarSide').textContent=me.initial; $('myAvatarRight').textContent=me.initial; $('myNameRight').textContent=me.name;
+
+ const profileSnap=await get(ref(db,'viox_new/users/'+me.uid));
+ if(profileSnap.exists() && profileSnap.val().status) $('statusInput').value=profileSnap.val().status;
+
+ presenceRef=ref(db,'viox_new/presence/'+me.uid);
+ onValue(ref(db,'.info/connected'),async snap=>{
+  if(snap.val()!==true || !me)return;
+  await onDisconnect(presenceRef).set({ name:me.name,online:false,status:'Offline' });
+  await set(presenceRef,{ name:me.name,online:true,status:$('statusInput').value||'Available' });
+ });
+
+ if(unsubPresence)unsubPresence();
+ unsubPresence=onValue(ref(db,'viox_new/presence'),snap=>{ peers=snap.val()||{}; renderContacts(); });
+
+ listenForIncomingCalls();
+ startStaleCallSweeper();
+});
+
+function startStaleCallSweeper(){
+ if(staleSweepInterval) clearInterval(staleSweepInterval);
+ staleSweepInterval = setInterval(async ()=>{
+  if(!me) return;
+  try {
+   const snap = await get(ref(db,'viox_new/calls'));
+   if(!snap.exists()) return;
+   const now = Date.now();
+   const calls = snap.val() || {};
+   for(const [id, c] of Object.entries(calls)){
+    if(!c) continue;
+    const isExpired = !c.timestamp || (now - c.timestamp > CALL_TTL_MS);
+    if(isExpired && (c.caller === me.uid || c.receiver === me.uid)){
+     await remove(ref(db,'viox_new/calls/'+id)).catch(()=>{});
+    }
+   }
+  } catch(err) {
+   console.warn('Stale call cleanup skipped:', err);
+  }
+ }, STALE_SWEEP_MS);
+}
+
+function renderContacts(){
+ const list=$('contactList'); list.replaceChildren();
+ list.appendChild(makeElement('div','list-caption','ONLINE CONTACTS'));
+ const query=$('searchInput').value.trim().toLowerCase();
+ const entries=Object.entries(peers).filter(([uid,p])=> p && p.online && uid!==me?.uid && safeText(p.name||'User').toLowerCase().includes(query) );
+
+ if(entries.length===0){ list.appendChild(makeElement('div','no-contacts', query?'No contacts match your search.':'No one else is online right now.')); return; }
+ entries.forEach(([uid,p])=>{
+  const name=safeText(p.name||'User');
+  const contact=makeElement('div','contact'+(activeChatUid===uid?' active':''));
+  contact.dataset.uid=uid;
+  const avatar=makeElement('div','avatar',name.charAt(0).toUpperCase()); avatar.appendChild(makeElement('span','online-dot'));
+  const info=makeElement('div','c-info'); info.appendChild(makeElement('div','c-name',name)); info.appendChild(makeElement('div','c-msg',p.status||'Online now'));
+  contact.append(avatar,info);
+  contact.addEventListener('click',()=>openChat(uid,name));
+  list.appendChild(contact);
+ });
+}
+window.filterContacts=()=>renderContacts();
+window.saveStatus=async()=>{ if(!me)return; const status=$('statusInput').value.trim()||'Available'; await update(ref(db,'viox_new/users/'+me.uid),{status}); await update(ref(db,'viox_new/presence/'+me.uid),{status}); showToast('Status updated ✨'); };
+
+window.handleTyping=()=>{
+ if(!activeChatId||!me)return;
+ const chatIdForTimer=activeChatId;
+ set(ref(db,'viox_new/typing/'+chatIdForTimer+'/'+me.uid),true).catch(console.error);
+ clearChatTypingTimer(chatIdForTimer, false);
+ const timer=setTimeout(()=>{
+  if(me) set(ref(db,'viox_new/typing/'+chatIdForTimer+'/'+me.uid),false).catch(console.error);
+  typingTimersByChat.delete(chatIdForTimer);
+ },1800);
+ typingTimersByChat.set(chatIdForTimer, timer);
 };
 
-window.sendMsg = async () => {
-  const text = $('msgInput').value.trim();
-  if (!text || !activeChatUid) return;
-  $('msgInput').value = '';
-  await push(ref(db, 'viox_new/chats/' + activeChatId), {
-    from: me.uid, text: text, ts: Date.now()
+window.openChat=(uid,name)=>{
+ if(!me) return;
+ if(activeChatUid === uid && document.body.classList.contains('chat-open')) return;
+
+ if(activeChatId) clearChatTypingTimer(activeChatId, true);
+
+ if(unsubMsgs){unsubMsgs();unsubMsgs=null;}
+ if(unsubTyping){unsubTyping();unsubTyping=null;}
+ activeChatUid=uid; window.activeChatName=name;
+
+ const ids=[me.uid,uid].sort();
+ activeChatId=ids[0]+'_'+ids[1];
+
+ $('topName').textContent=name; $('topAvatar').textContent=name.charAt(0).toUpperCase(); $('topStatus').textContent='● '+(peers[uid]?.status||'Online');
+ $('composerWrap').style.display='block'; $('typingIndicator').style.display='none';
+ $('chatScroll').replaceChildren(); $('chatScroll').appendChild(makeElement('div','date-divider','CONVERSATION'));
+ document.body.classList.add('chat-open'); renderContacts();
+
+ const chatRef=ref(db,'viox_new/chats/'+activeChatId);
+ unsubMsgs=onValue(chatRef,snap=>{
+  const data=snap.val()||{}; const messages=Object.entries(data).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
+  const scrollBox=$('chatScroll'); scrollBox.replaceChildren(); scrollBox.appendChild(makeElement('div','date-divider','MESSAGES'));
+
+  if(messages.length===0){
+   const empty=makeElement('div','empty-chat'); empty.appendChild(makeElement('div','empty-icon','✦')); empty.appendChild(makeElement('h2','',`Say hi to ${name} 👋`)); scrollBox.appendChild(empty); return;
+  }
+  messages.forEach(([id,m])=>{
+   const isMe=m.from===me.uid;
+   const row=makeElement('div','msg-row'+(isMe?' mine':'')); const content=makeElement('div','msg-content');
+   row.addEventListener('contextmenu',e=>{ window.showMenu(e,m.text||'',id,m.from||''); });
+   let pressTimer=null;
+   row.addEventListener('touchstart',e=>{ const t=e.touches[0]; pressTimer=setTimeout(()=>{ window.showMenu({preventDefault:()=>{},clientX:t.clientX,clientY:t.clientY},m.text||'',id,m.from||''); },650); },{passive:true});
+   ['touchend','touchmove','touchcancel'].forEach(ev=>{ row.addEventListener(ev,()=>clearTimeout(pressTimer),{passive:true}); });
+
+   if(m.replyTo){
+    const quote=makeElement('div','quote-box'); const author=makeElement('b','',m.replyTo.from===me.uid?'You':'Reply');
+    const qText=typeof m.replyTo==='string'?m.replyTo:(m.replyTo.text||''); quote.append(author,document.createTextNode(safeText(qText))); content.appendChild(quote);
+   }
+   const bubble=makeElement('div','msg-bubble',m.text||''); content.appendChild(bubble);
+   const meta=makeElement('div','msg-meta'); meta.appendChild(document.createTextNode(new Date(m.ts||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})));
+   if(isMe)meta.appendChild(makeElement('span','tick','✓✓')); content.appendChild(meta);
+   row.appendChild(content); scrollBox.appendChild(row);
   });
+  scrollBox.scrollTop=scrollBox.scrollHeight;
+ });
+ unsubTyping=onValue(ref(db,'viox_new/typing/'+activeChatId),snap=>{ const typing=snap.val()||{}; $('typingIndicator').style.display=typing[activeChatUid]===true?'block':'none'; });
 };
 
-window.logout = async () => {
-  if (me) await set(ref(db, 'viox_new/presence/' + me.uid + '/online'), false);
+window.deleteMsg=async()=>{
+ if(!selectedMsgId||!activeChatId){$('contextMenu').classList.remove('show');return;}
+ if(!confirm('Delete this message for everyone?')){$('contextMenu').classList.remove('show');return;}
+ try{ await remove(ref(db,'viox_new/chats/'+activeChatId+'/'+selectedMsgId)); showToast('Deleted'); }catch(e){ showToast('Failed'); }
+ $('contextMenu').classList.remove('show');
+};
+
+window.sendMessage=async()=>{
+ const input=$('messageInput'); const message=input.value.trim();
+ if(!message||!activeChatUid||!me)return;
+ const chatId=activeChatId; const text=message; const reply=replyData;
+ const msgData={ from:me.uid, text, ts:Date.now() };
+ if(reply) msgData.replyTo={ id:reply.id, from:reply.from, text:reply.text };
+ try{
+  await push(ref(db,'viox_new/chats/'+chatId),msgData);
+  input.value=''; input.style.height='auto'; window.cancelReply();
+  clearChatTypingTimer(chatId, true);
+ }catch(e){ showToast('Failed to send'); }
+};
+window.handleEnter=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); window.sendMessage(); } };
+
+window.doLogout=async()=>{
+ try{
+  if(staleSweepInterval){ clearInterval(staleSweepInterval); staleSweepInterval=null; }
+  for(const [cid, timer] of typingTimersByChat.entries()){
+   clearTimeout(timer);
+   if(me) await set(ref(db,'viox_new/typing/'+cid+'/'+me.uid),false).catch(()=>{});
+  }
+  typingTimersByChat.clear();
+  cleanupCall({ notifyRemote:true });
+  if(me){ await set(ref(db,'viox_new/presence/'+me.uid),{ name:me.name,online:false,status:'Offline' }).catch(()=>{}); }
+  if(unsubMsgs){unsubMsgs();unsubMsgs=null;}
+  if(unsubTyping){unsubTyping();unsubTyping=null;}
+  if(unsubPresence){unsubPresence();unsubPresence=null;}
+  if(unsubIncomingList){unsubIncomingList();unsubIncomingList=null;}
   await signOut(auth);
-  location.href = 'login.html';
+  location.href='login.html';
+ }catch(e){
+  location.href='login.html';
+ }
 };
+
+/* ========================================================= */
+/* ================== REAL WEBRTC LOGIC ==================== */
+/* ========================================================= */
+
+function isCallBusy(){
+ return Boolean(startingCall || currentCallId || incomingCallId || peerConnection);
+}
+
+function attachIncomingCallWatcher(callId){
+ if(incomingCallUnsub){ incomingCallUnsub(); incomingCallUnsub=null; }
+ incomingCallUnsub = onValue(ref(db, 'viox_new/calls/' + callId), snap => {
+  if(incomingCallId !== callId) return;
+  const val = snap.val();
+  const expired = !val || !val.timestamp || ((Date.now() - val.timestamp) > CALL_TTL_MS);
+  if(!snap.exists() || val.status !== 'ringing' || expired){
+   if(expired && snap.exists()){
+    remove(ref(db, 'viox_new/calls/' + callId)).catch(()=>{});
+   }
+   $('incomingCallModal').classList.remove('show');
+   incomingCallId = null;
+   window.incomingOffer = null;
+   if(incomingCallUnsub){ incomingCallUnsub(); incomingCallUnsub=null; }
+   showToast('Call cancelled or expired');
+  }
+ });
+}
+
+function listenForIncomingCalls(){
+ if(unsubIncomingList){ unsubIncomingList(); unsubIncomingList=null; }
+ const callsRef = ref(db, 'viox_new/calls');
+ unsubIncomingList = onValue(callsRef, snap => {
+  if(!me || isCallBusy()) return;
+  const calls = snap.val() || {};
+  const now = Date.now();
+
+  for(const [id, c] of Object.entries(calls)){
+   if(!c) continue;
+   const isStale = !c.timestamp || ((now - c.timestamp) > CALL_TTL_MS);
+   if(isStale && (c.caller === me.uid || c.receiver === me.uid)){
+    remove(ref(db, 'viox_new/calls/' + id)).catch(()=>{});
+    continue;
+   }
+   if(c.receiver === me.uid && c.status === 'ringing' && !isStale && c.offer){
+    incomingCallId = id;
+    isCaller = false;
+    isVideoCall = (c.type === 'video');
+
+    $('incomingName').textContent = c.callerName || 'Someone';
+    $('incomingAv').textContent = (c.callerName || 'S').charAt(0).toUpperCase();
+    $('incomingType').textContent = isVideoCall ? 'Incoming Video Call...' : 'Incoming Voice Call...';
+    $('incomingCallModal').classList.add('show');
+    window.incomingOffer = c.offer;
+    attachIncomingCallWatcher(id);
+    break;
+   }
+  }
+ });
+}
+
+window.startCall = async (video) => {
+ if(!me) return showToast('Sign in first');
+ if(!activeChatUid) return showToast('Select a contact first');
+ if(isCallBusy()) return showToast('Already in a call');
+
+ startingCall = true;
+ isVideoCall = Boolean(video);
+ isCaller = true;
+ isTimerRunning = false;
+ pendingRemoteCandidates = [];
+ processedRemoteCandidates.clear();
+
+ const callRef = push(ref(db, 'viox_new/calls'));
+ currentCallId = callRef.key;
+
+ showCallUI(activeChatName, isVideoCall ? 'Video Call' : 'Voice Call', 'Calling...');
+
+ try {
+  const iceConfig = await getIceConfig();
+  localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideoCall });
+
+  if(!currentCallId){
+   localStream.getTracks().forEach(t => t.stop());
+   localStream = null;
+   startingCall = false;
+   return;
+  }
+
+  if(isVideoCall){
+   $('localVideo').srcObject = localStream;
+   $('localVideo').style.display = 'block';
+  } else {
+   $('localVideo').srcObject = null;
+   $('localVideo').style.display = 'none';
+  }
+
+  setupPeerConnection(callRef, iceConfig);
+
+  const offer = await peerConnection.createOffer();
+  await peerConnection.setLocalDescription(offer);
+
+  await set(callRef, {
+   caller: me.uid,
+   callerName: me.name,
+   receiver: activeChatUid,
+   type: isVideoCall ? 'video' : 'voice',
+   offer: { type: offer.type, sdp: offer.sdp },
+   status: 'ringing',
+   timestamp: Date.now()
+  });
+
+  const callStatusUnsub = onValue(callRef, snap => {
+   if(!snap.exists() && currentCallId){
+    showToast('Call ended');
+    cleanupCall({ notifyRemote:false });
+   }
+  });
+  callUnsubs.push(callStatusUnsub);
+
+  callTimeout = setTimeout(() => {
+   if(currentCallId === callRef.key && peerConnection && peerConnection.connectionState !== 'connected'){
+    showToast('No answer');
+    cleanupCall({ notifyRemote:true });
+   }
+  }, CALL_TTL_MS);
+
+  startingCall = false;
+ } catch(err) {
+  showToast('Mic/Camera permission denied or call failed');
+  cleanupCall({ notifyRemote:true });
+ }
+};
+
+window.acceptCall = async () => {
+ if(!incomingCallId || !window.incomingOffer || !me || peerConnection || startingCall) return;
+
+ const callId = incomingCallId;
+ const offerPayload = window.incomingOffer;
+ const callerLabel = $('incomingName').textContent;
+
+ if(incomingCallUnsub){ incomingCallUnsub(); incomingCallUnsub=null; }
+ $('incomingCallModal').classList.remove('show');
+ incomingCallId = null;
+ currentCallId = callId;
+ isCaller = false;
+ startingCall = true;
+ isTimerRunning = false;
+ pendingRemoteCandidates = [];
+ processedRemoteCandidates.clear();
+
+ const callRef = ref(db, 'viox_new/calls/' + callId);
+ showCallUI(callerLabel, isVideoCall ? 'Video Call' : 'Voice Call', 'Connecting...');
+
+ try {
+  const iceConfig = await getIceConfig();
+  localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideoCall });
+
+  if(!currentCallId){
+   localStream.getTracks().forEach(t => t.stop());
+   localStream = null;
+   startingCall = false;
+   return;
+  }
+
+  if(isVideoCall){
+   $('localVideo').srcObject = localStream;
+   $('localVideo').style.display = 'block';
+  } else {
+   $('localVideo').srcObject = null;
+   $('localVideo').style.display = 'none';
+  }
+
+  setupPeerConnection(callRef, iceConfig);
+
+  await peerConnection.setRemoteDescription(new RTCSessionDescription(offerPayload));
+  flushPendingRemoteCandidates();
+
+  const answer = await peerConnection.createAnswer();
+  await peerConnection.setLocalDescription(answer);
+  await update(callRef, { answer: { type: answer.type, sdp: answer.sdp }, status: 'connected' });
+
+  const callStatusUnsub = onValue(callRef, snap => {
+   if(!snap.exists() && currentCallId){
+    showToast('Call ended');
+    cleanupCall({ notifyRemote:false });
+   }
+  });
+  callUnsubs.push(callStatusUnsub);
+
+  startingCall = false;
+ } catch(err) {
+  showToast('Failed to accept call');
+  cleanupCall({ notifyRemote:true });
+ }
+};
+
+window.rejectCall = () => {
+ const idToReject = incomingCallId || currentCallId;
+ if(incomingCallUnsub){ incomingCallUnsub(); incomingCallUnsub=null; }
+ $('incomingCallModal').classList.remove('show');
+ if(idToReject) remove(ref(db, 'viox_new/calls/' + idToReject)).catch(()=>{});
+ incomingCallId = null;
+ window.incomingOffer = null;
+ cleanupCall({ notifyRemote:false });
+};
+
+function flushPendingRemoteCandidates(){
+ if(!peerConnection || !peerConnection.remoteDescription) return;
+ while(pendingRemoteCandidates.length > 0){
+  const cand = pendingRemoteCandidates.shift();
+  peerConnection.addIceCandidate(new RTCIceCandidate(cand)).catch(console.error);
+ }
+}
+
+function setupPeerConnection(callRef, iceConfig){
+ peerConnection = new RTCPeerConnection(iceConfig);
+ remoteStream = new MediaStream();
+ const audioEl = ensureRemoteAudio();
+ audioEl.srcObject = remoteStream;
+
+ if(isVideoCall){
+  $('remoteVideo').srcObject = remoteStream;
+ } else {
+  $('remoteVideo').srcObject = null;
+  $('remoteVideo').style.display = 'none';
+  $('callContentUI').style.display = 'flex';
+ }
+
+ localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+ peerConnection.ontrack = (event) => {
+  const track = event.track;
+  if(event.streams && event.streams[0]){
+   event.streams[0].getTracks().forEach(t => {
+    if(!remoteStream.getTracks().some(ex => ex.id === t.id)){
+     remoteStream.addTrack(t);
+    }
+   });
+  } else if(track){
+   remoteStream.addTrack(track);
+  }
+
+  audioEl.srcObject = remoteStream;
+  audioEl.play().catch(()=>{});
+
+  if(isVideoCall && track && track.kind === 'video'){
+   $('remoteVideo').srcObject = remoteStream;
+   $('remoteVideo').style.display = 'block';
+   $('callContentUI').style.display = 'none';
+   $('localVideo').style.display = 'block';
+  } else if(!isVideoCall){
+   $('remoteVideo').style.display = 'none';
+   $('localVideo').style.display = 'none';
+   $('callContentUI').style.display = 'flex';
+  }
+
+  $('callStatus').textContent = 'Connected';
+  startCallTimer();
+ };
+
+ peerConnection.onconnectionstatechange = () => {
+  if(!peerConnection) return;
+  if(peerConnection.connectionState === 'connected'){
+   $('callStatus').textContent = 'Connected';
+   startCallTimer();
+  } else if(peerConnection.connectionState === 'failed' || peerConnection.connectionState === 'disconnected'){
+   showToast('Call disconnected');
+   cleanupCall({ notifyRemote:true });
+  }
+ };
+
+ const localCandidatesRef = isCaller
+  ? ref(db, `viox_new/calls/${currentCallId}/callerCandidates`)
+  : ref(db, `viox_new/calls/${currentCallId}/calleeCandidates`);
+
+ const remoteCandidatesRef = isCaller
+  ? ref(db, `viox_new/calls/${currentCallId}/calleeCandidates`)
+  : ref(db, `viox_new/calls/${currentCallId}/callerCandidates`);
+
+ peerConnection.onicecandidate = (e) => {
+  if(e.candidate && currentCallId){
+   push(localCandidatesRef, e.candidate.toJSON()).catch(console.error);
+  }
+ };
+
+ const iceUnsub = onChildAdded(remoteCandidatesRef, snap => {
+  const key = snap.key;
+  const cand = snap.val();
+  if(!key || !cand) return;
+  if(processedRemoteCandidates.has(key)) return;
+  processedRemoteCandidates.add(key);
+
+  if(peerConnection && peerConnection.remoteDescription){
+   peerConnection.addIceCandidate(new RTCIceCandidate(cand)).catch(console.error);
+  } else {
+   pendingRemoteCandidates.push(cand);
+  }
+ });
+ callUnsubs.push(iceUnsub);
+
+ if(isCaller){
+  const answerUnsub = onValue(ref(db, `viox_new/calls/${currentCallId}/answer`), async snap => {
+   const answer = snap.val();
+   if(answer && peerConnection && peerConnection.signalingState !== 'stable'){
+    try {
+     await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+     flushPendingRemoteCandidates();
+     $('callStatus').textContent = 'Connected';
+     startCallTimer();
+    } catch(err) {
+     console.error('Failed to apply remote answer:', err);
+    }
+   }
+  });
+  callUnsubs.push(answerUnsub);
+ }
+}
+
+window.endCall = () => {
+ cleanupCall({ notifyRemote:true });
+};
+
+function cleanupCall({ notifyRemote = true } = {}){
+ if(cleaningUpCall) return;
+ cleaningUpCall = true;
+
+ const idToRemove = currentCallId || incomingCallId;
+ startingCall = false;
+ currentCallId = null;
+ incomingCallId = null;
+ window.incomingOffer = null;
+
+ if(callTimeout){ clearTimeout(callTimeout); callTimeout=null; }
+ if(incomingCallUnsub){ incomingCallUnsub(); incomingCallUnsub=null; }
+
+ if(notifyRemote && idToRemove){
+  remove(ref(db, 'viox_new/calls/' + idToRemove)).catch(()=>{});
+ }
+
+ callUnsubs.forEach(unsub => { try { unsub(); } catch(_) {} });
+ callUnsubs = [];
+
+ if(peerConnection){
+  try {
+   peerConnection.ontrack = null;
+   peerConnection.onicecandidate = null;
+   peerConnection.onconnectionstatechange = null;
+   peerConnection.close();
+  } catch(_) {}
+  peerConnection = null;
+ }
+
+ if(localStream){
+  localStream.getTracks().forEach(t => { try { t.stop(); } catch(_) {} });
+  localStream = null;
+ }
+ if(remoteStream){
+  remoteStream.getTracks().forEach(t => { try { t.stop(); } catch(_) {} });
+  remoteStream = null;
+ }
+ if(remoteAudioEl){
+  remoteAudioEl.srcObject = null;
+ }
+
+ pendingRemoteCandidates = [];
+ processedRemoteCandidates.clear();
+ isTimerRunning = false;
+ clearInterval(callTimerInterval);
+ callTimerInterval = null;
+ callSec = 0;
+
+ $('callOverlay').classList.remove('show');
+ $('remoteVideo').style.display = 'none';
+ $('remoteVideo').srcObject = null;
+ $('localVideo').style.display = 'none';
+ $('localVideo').srcObject = null;
+ $('callContentUI').style.display = 'flex';
+ $('incomingCallModal').classList.remove('show');
+ $('muteBtn').classList.remove('active');
+ $('camBtn').classList.remove('active');
+
+ cleaningUpCall = false;
+}
+
+window.toggleMute = () => {
+ if(!localStream) return;
+ const track = localStream.getAudioTracks()[0];
+ if(!track) return;
+ track.enabled = !track.enabled;
+ $('muteBtn').classList.toggle('active', !track.enabled);
+};
+
+window.toggleCam = () => {
+ if(!localStream) return;
+ const track = localStream.getVideoTracks()[0];
+ if(!track){
+  showToast('No video track in this call');
+  return;
+ }
+ track.enabled = !track.enabled;
+ $('camBtn').classList.toggle('active', !track.enabled);
+};
+
+function showCallUI(name, type, status){
+ $('callName').textContent = name;
+ $('callAv').textContent = name.charAt(0).toUpperCase();
+ $('callTypeLabel').textContent = type.toUpperCase();
+ $('callStatus').textContent = status;
+ $('callTimer').textContent = '00:00';
+ $('callOverlay').classList.add('show');
+}
+
+function startCallTimer(){
+ if(isTimerRunning) return;
+ isTimerRunning = true;
+ clearInterval(callTimerInterval);
+ callSec = 0;
+ $('callTimer').textContent = '00:00';
+ callTimerInterval = setInterval(() => {
+  callSec++;
+  $('callTimer').textContent = `${String(Math.floor(callSec/60)).padStart(2,'0')}:${String(callSec%60).padStart(2,'0')}`;
+ }, 1000);
+}
 </script>
 </body>
 </html>
