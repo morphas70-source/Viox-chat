@@ -55,10 +55,10 @@ import { ref, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/10
 const $ = id => document.getElementById(id);
 const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); };
 
-function toggleView(view) {
+ window.toggleView = function(view) {
   $('loginView').style.display = view === 'login' ? 'block' : 'none';
   $('signupView').style.display = view === 'signup' ? 'block' : 'none';
-}
+};
 
 // Redirect if already logged in
 onAuthStateChanged(auth, u => { if(u) location.href = 'index.html'; });
