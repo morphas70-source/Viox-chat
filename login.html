@@ -13,11 +13,14 @@ body{min-height:100vh;background:#080b19;color:#fff;display:flex;align-items:cen
 h2{font-size:22px;margin-bottom:20px;text-align:center}
 input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff20;background:#090d1d;color:#fff;margin-bottom:15px;outline:none}
 input:focus{border-color:#9165ff}
-button{width:100%;padding:15px;border-radius:12px;border:0;background:linear-gradient(110deg,#8952f5,#397eff);color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+button{width:100%;padding:15px;border-radius:12px;border:0;background:linear-gradient(110deg,#8952f5,#397eff);color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px;transition:0.2s}
 button:disabled{opacity:0.6;cursor:wait}
+.google-btn{background:#ffffff;color:#111;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px}
+.google-btn:hover{background:#f1f1f1}
+.divider{text-align:center;margin:18px 0 8px;font-size:12px;color:#888}
 .link{text-align:center;margin-top:20px;font-size:13px;color:#aaa}
 .link a{color:#b99cff;cursor:pointer;text-decoration:none;font-weight:bold}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272044;padding:12px 20px;border-radius:10px;font-size:14px;display:none;border:1px solid #9675ff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#272044;padding:12px 20px;border-radius:10px;font-size:14px;display:none;border:1px solid #9675ff;z-index:50;max-width:90vw;text-align:center}
 .toast.show{display:block}
 </style>
 </head>
@@ -28,20 +31,27 @@ button:disabled{opacity:0.6;cursor:wait}
   <!-- LOGIN FORM -->
   <div id="loginView">
     <h2>Welcome Back</h2>
-    <input type="email" id="email" placeholder="Email" autocomplete="email">
-    <input type="password" id="pass" placeholder="Password" autocomplete="current-password">
-    <button id="loginBtn" onclick="doLogin()">Sign In</button>
-    <div class="link">Don't have an account? <a onclick="toggleView('signup')">Create Account</a></div>
+    <input type="email" id="email" placeholder="Email" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()">
+    <input type="password" id="pass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button type="button" id="loginBtn" onclick="doLogin()">Sign In</button>
+    
+    <div class="divider">OR</div>
+    <button type="button" id="googleBtn" class="google-btn" onclick="doGoogleLogin()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G">
+      Continue with Google
+    </button>
+
+    <div class="link">Don't have an account? <a role="button" tabindex="0" onclick="toggleView('signup')">Create Account</a></div>
   </div>
 
   <!-- SIGNUP FORM -->
   <div id="signupView" style="display:none">
     <h2>Create Account</h2>
-    <input type="text" id="suName" placeholder="Username" maxlength="20">
-    <input type="email" id="suEmail" placeholder="Email" autocomplete="email">
-    <input type="password" id="suPass" placeholder="Password (min 6 chars)" autocomplete="new-password">
-    <button id="signupBtn" onclick="doSignup()">Sign Up</button>
-    <div class="link">Already have an account? <a onclick="toggleView('login')">Sign In</a></div>
+    <input type="text" id="suName" placeholder="Username" maxlength="20" onkeydown="if(event.key==='Enter')doSignup()">
+    <input type="email" id="suEmail" placeholder="Email" autocomplete="email" onkeydown="if(event.key==='Enter')doSignup()">
+    <input type="password" id="suPass" placeholder="Password (min 6 chars)" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSignup()">
+    <button type="button" id="signupBtn" onclick="doSignup()">Sign Up</button>
+    <div class="link">Already have an account? <a role="button" tabindex="0" onclick="toggleView('login')">Sign In</a></div>
   </div>
 </div>
 
@@ -49,49 +59,126 @@ button:disabled{opacity:0.6;cursor:wait}
 
 <script type="module">
 import { auth, db } from './firebase-config.js';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { ref, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  updateProfile, 
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { ref, set, get, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const $ = id => document.getElementById(id);
-const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); };
+let toastTimer = null;
+const toast = m => {
+  const t = $('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+};
 
- window.toggleView = function(view) {
+window.toggleView = function(view) {
   $('loginView').style.display = view === 'login' ? 'block' : 'none';
   $('signupView').style.display = view === 'signup' ? 'block' : 'none';
 };
 
-// Redirect if already logged in
-onAuthStateChanged(auth, u => { if(u) location.href = 'index.html'; });
+let redirecting = false;
+onAuthStateChanged(auth, u => {
+  if(u && !redirecting){
+    redirecting = true;
+    location.href = 'index.html';
+  }
+});
 
-window.doLogin = async () => {
-  const email = $('email').value.trim(), pass = $('pass').value;
-  if(!email || !pass) return toast('Fill all fields');
-  $('loginBtn').disabled = true;
+async function ensureGoogleUserInDb(user) {
+  const userRef = ref(db, 'viox_new/users/' + user.uid);
+  const snap = await get(userRef);
+  if (!snap.exists()) {
+    await set(userRef, {
+      name: user.displayName || 'VIOX User',
+      email: user.email || '',
+      status: 'Available',
+      createdAt: serverTimestamp()
+    });
+  } else {
+    await update(userRef, { email: user.email || '' });
+  }
+}
+
+window.doGoogleLogin = async () => {
+  const provider = new GoogleAuthProvider();
+  $('googleBtn').disabled = true;
   try {
-    await signInWithEmailAndPassword(auth, email, pass);
+    const result = await signInWithPopup(auth, provider);
+    await ensureGoogleUserInDb(result.user);
+    redirecting = true;
     location.href = 'index.html';
   } catch(e) {
-    toast(e.message.replace('Firebase: ', ''));
+    if (e.code === 'auth/popup-blocked') {
+      toast('Redirecting to Google Sign-In...');
+      await signInWithRedirect(auth, provider);
+      return;
+    }
+    toast(e.message.replace(/^Firebase:\s*/i, ''));
+    $('googleBtn').disabled = false;
   }
-  $('loginBtn').disabled = false;
+};
+
+getRedirectResult(auth).then(async (result) => {
+  if (result && result.user) {
+    await ensureGoogleUserInDb(result.user);
+    redirecting = true;
+    location.href = 'index.html';
+  }
+}).catch((e) => {
+  if (e && e.message) toast(e.message.replace(/^Firebase:\s*/i, ''));
+});
+
+window.doLogin = async () => {
+  const email = $('email').value.trim();
+  const pass = $('pass').value;
+  if(!email || !pass) return toast('Fill all fields');
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = 'Signing in...';
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    redirecting = true;
+    location.href = 'index.html';
+  } catch(e) {
+    toast(e.message.replace(/^Firebase:\s*/i, ''));
+    $('loginBtn').disabled = false;
+    $('loginBtn').textContent = 'Sign In';
+  }
 };
 
 window.doSignup = async () => {
-  const name = $('suName').value.trim(), email = $('suEmail').value.trim(), pass = $('suPass').value;
+  const name = $('suName').value.trim();
+  const email = $('suEmail').value.trim();
+  const pass = $('suPass').value;
   if(!name || !email || !pass) return toast('Fill all fields');
   if(pass.length < 6) return toast('Password min 6 chars');
   $('signupBtn').disabled = true;
+  $('signupBtn').textContent = 'Creating account...';
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, pass);
     await updateProfile(cred.user, { displayName: name });
     await set(ref(db, 'viox_new/users/' + cred.user.uid), {
-      name: name, email: email, createdAt: serverTimestamp()
+      name: name,
+      email: email,
+      status: 'Available',
+      createdAt: serverTimestamp()
     });
+    redirecting = true;
     location.href = 'index.html';
   } catch(e) {
-    toast(e.message.replace('Firebase: ', ''));
+    toast(e.message.replace(/^Firebase:\s*/i, ''));
+    $('signupBtn').disabled = false;
+    $('signupBtn').textContent = 'Sign Up';
   }
-  $('signupBtn').disabled = false;
 };
 </script>
 </body>
