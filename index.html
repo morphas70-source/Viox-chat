@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VIOX | Chat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#080b19;color:#f5f3ff;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.header{padding:15px 20px;background:#111326;border-bottom:1px solid #ffffff15;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo span{color:#a58aff}
+.btn{padding:8px 15px;border-radius:8px;border:0;background:#ef4444;color:#fff;font-weight:bold;cursor:pointer}
+.main{flex:1;display:flex;overflow:hidden}
+.sidebar{width:280px;background:#0d1024;border-right:1px solid #ffffff15;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar h3{padding:15px;font-size:12px;color:#8b62ff;letter-spacing:1px;border-bottom:1px solid #ffffff10}
+.user-item{padding:12px 15px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid #ffffff05;transition:0.2s}
+.user-item:hover{background:#ffffff08}.user-item.active{background:#8b62ff20;border-left:3px solid #8b62ff}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#854cff,#328bff);display:grid;place-items:center;font-weight:bold;font-size:14px;color:#fff}
+.u-info h4{font-size:14px}.u-info p{font-size:10px;color:#38e49c}
+.chat-area{flex:1;display:flex;flex-direction:column;background:#0b0e1e}
+.chat-header{padding:15px;background:#111326;border-bottom:1px solid #ffffff15;font-weight:bold;display:flex;align-items:center;gap:10px}
+.messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:75%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;word-break:break-word}
+.msg.me{align-self:flex-end;background:#8b62ff;color:#fff;border-bottom-right-radius:2px}
+.msg.them{align-self:flex-start;background:#20223d;border-bottom-left-radius:2px}
+.input-area{padding:12px;background:#111326;display:flex;gap:10px}
+.input-area input{flex:1;padding:14px;border-radius:10px;border:1px solid #ffffff15;background:#090d1d;color:#fff;outline:none}
+.input-area button{padding:0 20px;border-radius:10px;border:0;background:#8b62ff;color:#fff;font-weight:bold;cursor:pointer}
+.empty-state{flex:1;display:flex;align-items:center;justify-content:center;color:#9296b2;font-size:14px;text-align:center;padding:20px}
+@media(max-width:600px){.main{flex-direction:column}.sidebar{width:100%;height:40%}.chat-area{height:60%}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">VIOX<span>.</span></div>
+  <button class="btn" onclick="logout()">Logout</button>
+</div>
+<div class="main">
+  <div class="sidebar">
+    <h3>PEOPLE ONLINE</h3>
+    <div id="userList"></div>
+  </div>
+  <div class="chat-area" id="chatArea">
+    <div class="empty-state" id="emptyState">Select a user to start chatting</div>
+    <div id="activeChat" style="display:none;flex-direction:column;height:100%">
+      <div class="chat-header" id="chatHeaderName">User</div>
+      <div class="messages" id="msgList"></div>
+      <div class="input-area">
+        <input id="msgInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db } from './firebase-config.js';
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { ref, set, push, onValue, onDisconnect, remove, serverTimestamp, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+let me = null, activeChatUid = null, activeChatId = null, unsubMsgs = null;
+let peers = {};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) return location.href = 'login.html';
+  me = { uid: user.uid, name: user.displayName || 'User' };
+  me.initial = me.name.charAt(0).toUpperCase();
+  
+  // Presence Setup
+  const presRef = ref(db, 'viox_new/presence/' + me.uid);
+  onValue(ref(db, '.info/connected'), snap => {
+    if (snap.val() === true) {
+      onDisconnect(presRef).set({ name: me.name, online: false });
+      set(presRef, { name: me.name, online: true });
+    }
+  });
+
+  // Listen to online users
+  onValue(ref(db, 'viox_new/presence'), snap => {
+    peers = snap.val() || {};
+    renderUsers();
+  });
+});
+
+function renderUsers() {
+  let html = '';
+  Object.keys(peers).forEach(uid => {
+    const p = peers[uid];
+    if (!p.online || uid === me.uid) return;
+    const active = activeChatUid === uid ? 'active' : '';
+    html += `
+      <div class="user-item ${active}" onclick="openChat('${uid}', '${p.name}')">
+        <div class="avatar">${p.name.charAt(0).toUpperCase()}</div>
+        <div class="u-info"><h4>${p.name}</h4><p>● Online</p></div>
+      </div>`;
+  });
+  $('userList').innerHTML = html || '<div style="padding:15px;font-size:12px;color:#666">No one else is online</div>';
+}
+
+window.openChat = (uid, name) => {
+  activeChatUid = uid;
+  const ids = [me.uid, uid].sort();
+  activeChatId = ids[0] + '_' + ids[1];
+  
+  $('emptyState').style.display = 'none';
+  $('activeChat').style.display = 'flex';
+  $('chatHeaderName').textContent = name;
+  renderUsers();
+
+  if (unsubMsgs) unsubMsgs();
+  $('msgList').innerHTML = '';
+  
+  unsubMsgs = onValue(ref(db, 'viox_new/chats/' + activeChatId), snap => {
+    const data = snap.val() || {};
+    const msgs = Object.values(data).sort((a,b) => a.ts - b.ts);
+    $('msgList').innerHTML = msgs.map(m => `
+      <div class="msg ${m.from === me.uid ? 'me' : 'them'}">${m.text}</div>
+    `).join('');
+    $('msgList').scrollTop = $('msgList').scrollHeight;
+  });
+};
+
+window.sendMsg = async () => {
+  const text = $('msgInput').value.trim();
+  if (!text || !activeChatUid) return;
+  $('msgInput').value = '';
+  await push(ref(db, 'viox_new/chats/' + activeChatId), {
+    from: me.uid, text: text, ts: Date.now()
+  });
+};
+
+window.logout = async () => {
+  if (me) await set(ref(db, 'viox_new/presence/' + me.uid + '/online'), false);
+  await signOut(auth);
+  location.href = 'login.html';
+};
+</script>
+</body>
+</html>
