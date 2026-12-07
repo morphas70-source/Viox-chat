@@ -16,39 +16,54 @@ body{height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-f
 button,input,textarea{font:inherit;color:inherit;border:0;outline:0}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-.app{width:100%;height:100dvh;display:grid;grid-template-columns:72px 320px minmax(0,1fr);max-width:1900px;margin:auto;overflow:hidden;background:var(--bg)}
+.app{width:100%;height:100dvh;display:grid;grid-template-columns:72px 320px minmax(0,1fr);max-width:1900px;margin:auto;overflow:hidden;background:radial-gradient(circle at 15% 10%,#f45caa12,transparent 35%),radial-gradient(circle at 85% 90%,#6f91ff14,transparent 40%),var(--bg)}
 .sidebar{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:20px 9px;z-index:5}
-.brand{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font:800 26px Outfit;color:white;background:linear-gradient(140deg,var(--pink),var(--purple),var(--blue));box-shadow:0 8px 30px #a05cff40;margin-bottom:34px}
-.nav-list{display:flex;flex-direction:column;gap:12px;width:100%;align-items:center}
+.brand{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font:800 26px Outfit;color:white;background:linear-gradient(140deg,var(--pink),var(--purple),var(--blue));box-shadow:0 8px 30px #a05cff40;margin-bottom:28px}
+.nav-list{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center}
 .nav-btn{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;color:#7f8aa5;background:transparent;transition:.25s;position:relative}
 .nav-btn i{font-size:17px}
 .nav-btn:hover,.nav-btn.active{color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff17)}
 .nav-btn.active:before{content:"";position:absolute;left:-10px;width:3px;height:22px;background:var(--pink);border-radius:5px}
 .nav-spacer{flex:1}
 .side-profile{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));border:2px solid #ffffff30;font-weight:800;cursor:pointer}
-.side-caption{font-size:9px;color:var(--muted);margin-top:6px;letter-spacing:1px}
-.contacts{background:#0d1424;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.contact-head{padding:25px 21px 18px}
+.contacts{background:linear-gradient(180deg,#0f172a 0%,#0b1020 100%);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.contact-head{padding:22px 20px 14px}
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--pink2);text-transform:uppercase;font-weight:800}
 .heading-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .heading-row h1{font:700 28px Outfit;letter-spacing:-.7px}
-.icon-btn{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#b7c0d4;background:#ffffff09;border:1px solid var(--line);transition:.2s}
-.search{margin:0 17px 15px;padding:0 13px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.mini-pill-btn{padding:8px 12px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line);font-size:11px;font-weight:700;color:#d6def2;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.mini-pill-btn:hover{background:var(--soft);color:var(--pink2)}
+.my-status-banner{margin:0 17px 12px;padding:11px 13px;border-radius:15px;background:linear-gradient(120deg,#f45caa14,#9c83ff14);border:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.banner-left{display:flex;align-items:center;gap:10px;min-width:0}
+.banner-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex-shrink:0}
+.banner-text{font-size:11px;color:#d4dcf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner-sub{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{margin:0 17px 12px;padding:0 13px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
 .search i{font-size:13px;color:var(--muted)}
-.search input{width:100%;padding:13px 0;background:transparent;font-size:12px}
+.search input{width:100%;padding:12px 0;background:transparent;font-size:12px}
+.filter-tabs{display:flex;gap:8px;margin:0 17px 10px}
+.tab-btn{flex:1;padding:8px 10px;border-radius:11px;background:#ffffff07;border:1px solid transparent;font-size:11px;font-weight:700;color:var(--muted);transition:.2s}
+.tab-btn.active{background:linear-gradient(120deg,#f45caa24,#9c83ff24);border-color:#f45caa45;color:#fff}
 .contact-list{flex:1;overflow-y:auto;padding:0 10px 20px}
-.contact-list::-webkit-scrollbar,.chat-scroll::-webkit-scrollbar{width:5px}
-.contact-list::-webkit-scrollbar-thumb,.chat-scroll::-webkit-scrollbar-thumb{background:#ffffff1c;border-radius:10px}
-.list-caption{padding:14px 12px 10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px}
-.contact{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;margin-bottom:4px;cursor:pointer;border:1px solid transparent;transition:.2s}
-.contact:hover,.contact.active{background:linear-gradient(100deg,#f45caa18,#9c83ff0e)}
-.contact.active{border-color:#f45caa35}
+.contact-list::-webkit-scrollbar,.chat-scroll::-webkit-scrollbar,.feed-scroll::-webkit-scrollbar{width:5px}
+.contact-list::-webkit-scrollbar-thumb,.chat-scroll::-webkit-scrollbar-thumb,.feed-scroll::-webkit-scrollbar-thumb{background:#ffffff1c;border-radius:10px}
+.list-caption{padding:12px 12px 8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px;display:flex;justify-content:space-between;align-items:center}
+.contact{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;margin-bottom:5px;cursor:pointer;border:1px solid #ffffff08;background:#ffffff04;transition:.2s}
+.contact:hover,.contact.active{background:linear-gradient(100deg,#f45caa18,#9c83ff0e);border-color:#f45caa35}
 .avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:white;font-weight:800;background:linear-gradient(135deg,#e96cae,#8179e8);position:relative}
+.avatar.offline-av{background:linear-gradient(135deg,#33415c,#222d44);color:#b7c2d9}
 .online-dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #0d1424}
+.offline-dot{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#66738e;border:2px solid #0d1424}
 .c-info{flex:1;min-width:0}
 .c-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.c-msg{font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.no-contacts{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
+.c-msg{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty-card{margin:16px 8px;padding:24px 18px;border-radius:20px;background:linear-gradient(145deg,#152038,#0f1728);border:1px solid #ffffff14;text-align:center;box-shadow:0 16px 35px #0005}
+.empty-card-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;font-size:22px;color:var(--pink2);background:linear-gradient(135deg,#f45caa24,#9c83ff24);border:1px solid #ffffff14}
+.empty-card h3{font:700 16px Outfit;margin-bottom:6px}
+.empty-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.empty-card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill-action{padding:9px 14px;border-radius:12px;background:linear-gradient(120deg,var(--pink),var(--purple));color:#fff;font-size:11px;font-weight:700}
+.pill-ghost{padding:9px 14px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line);color:#dce4f7;font-size:11px;font-weight:700}
 .main{min-width:0;height:100dvh;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 85% 0%,#632c6825,transparent 38%),radial-gradient(ellipse at 0% 100%,#243f7422,transparent 42%),var(--bg)}
 .topbar{height:76px;flex-shrink:0;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1020e8;backdrop-filter:blur(20px);z-index:4}
 .top-left{display:flex;align-items:center;gap:12px;min-width:0}
@@ -65,7 +80,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .battery-bar{width:25px;height:12px;border:1.5px solid #cbd1e0;border-radius:3px;padding:1px;position:relative}
 .battery-bar:after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:6px;background:#cbd1e0;border-radius:0 2px 2px 0}
 .battery-fill{height:100%;width:80%;background:var(--green);border-radius:1px}
-.chat-scroll{flex:1;overflow-y:auto;padding:25px clamp(15px,4vw,55px);display:flex;flex-direction:column;min-height:0;scroll-behavior:smooth}
+.chat-scroll,.feed-scroll{flex:1;overflow-y:auto;padding:25px clamp(15px,4vw,55px);display:flex;flex-direction:column;min-height:0;scroll-behavior:smooth}
 .date-divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin:8px 0 25px}
 .date-divider:before,.date-divider:after{content:"";height:1px;background:var(--line);flex:1}
 .msg-row{display:flex;gap:9px;margin-bottom:16px;max-width:78%;animation:rise .22s ease}
@@ -97,17 +112,52 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .empty-chat{margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;color:var(--muted);max-width:340px;padding:25px}
 .empty-icon{width:90px;height:90px;border-radius:28px;display:grid;place-items:center;font-size:32px;color:var(--pink2);background:linear-gradient(135deg,#f45caa20,#9c83ff20);border:1px solid #ffffff15}
 .empty-chat h2{font:700 23px Outfit;color:var(--text)}
+
+/* Public Feed Styles */
+.feed-container{width:100%;max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.create-post-card{background:linear-gradient(145deg,#152038,#10182b);border:1px solid #ffffff14;border-radius:20px;padding:16px;box-shadow:0 14px 30px #0005}
+.create-post-top{display:flex;gap:12px;align-items:flex-start}
+.create-post-top textarea{flex:1;background:#ffffff07;border:1px solid var(--line);border-radius:14px;padding:11px 13px;resize:none;min-height:66px;font-size:13px;line-height:1.5}
+.post-preview-box{margin-top:12px;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:none}
+.post-preview-box img{width:100%;max-height:340px;object-fit:cover;display:block}
+.remove-photo-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:#080b16cc;color:#fff;display:grid;place-items:center}
+.create-post-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.photo-pick-label{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:#ffffff0c;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--pink2);cursor:pointer}
+.post-submit-btn{padding:10px 18px;border-radius:12px;background:linear-gradient(120deg,var(--pink),var(--purple));color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.post-card{background:linear-gradient(155deg,#141e34,#0e1526);border:1px solid #ffffff12;border-radius:20px;overflow:hidden;box-shadow:0 14px 35px #0005}
+.post-head{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.post-author-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+.post-author{font-size:13px;font-weight:700}
+.post-time{font-size:10px;color:var(--muted);margin-top:2px}
+.public-badge{font-size:10px;padding:4px 9px;border-radius:999px;background:#4de0ae18;color:var(--green);border:1px solid #4de0ae35;font-weight:700}
+.post-caption{padding:0 16px 12px;font-size:13px;line-height:1.6;color:#eef0fc;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-img{width:100%;max-height:460px;object-fit:cover;display:block;background:#090d18}
+.post-actions{padding:11px 16px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.post-act-btn{padding:8px 12px;border-radius:11px;background:#ffffff08;color:#d8e0f5;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.post-act-btn:hover,.post-act-btn.liked{background:var(--soft);color:var(--pink2)}
+.comments-box{padding:0 16px 14px;display:none;flex-direction:column;gap:8px}
+.comments-box.open{display:flex}
+.comment-item{background:#ffffff07;border-radius:11px;padding:8px 11px;font-size:12px}
+.comment-item b{color:var(--pink2);margin-right:6px;font-size:11px}
+.comment-form{display:flex;gap:8px;margin-top:4px}
+.comment-form input{flex:1;background:#ffffff09;border:1px solid var(--line);border-radius:11px;padding:8px 11px;font-size:12px}
+.comment-form button{padding:8px 13px;border-radius:11px;background:linear-gradient(120deg,var(--pink),var(--purple));font-size:11px;font-weight:700}
+
+/* Drawer / Profile & Status */
 .drawer{position:absolute;right:-390px;top:0;width:350px;height:100%;background:#111a2d;border-left:1px solid var(--line);z-index:30;transition:.3s ease;padding:23px;overflow-y:auto;box-shadow:var(--shadow)}
 .drawer.open{right:0}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .drawer-title{font:700 20px Outfit;margin-top:4px}
-.profile-cover{height:115px;border-radius:18px;background:linear-gradient(120deg,#f45caa,#9c83ff,#557de8);position:relative;margin-bottom:48px}
-.profile-big{width:82px;height:82px;border-radius:50%;position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink2),var(--purple));border:5px solid #111a2d;display:grid;place-items:center;font:800 28px Outfit}
-.profile-name{text-align:center;font:700 22px Outfit}
-.profile-sub{text-align:center;color:var(--green);font-size:11px;margin:6px 0 25px}
-.field{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}
-.field label{font-size:10px;color:var(--muted);display:block;margin-bottom:8px;font-weight:700}
-.field input{width:100%;background:transparent;font-size:12px}
+.profile-cover{height:105px;border-radius:18px;background:linear-gradient(120deg,#f45caa,#9c83ff,#557de8);position:relative;margin-bottom:46px}
+.profile-big{width:80px;height:80px;border-radius:50%;position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink2),var(--purple));border:5px solid #111a2d;display:grid;place-items:center;font:800 28px Outfit}
+.profile-name{text-align:center;font:700 21px Outfit}
+.profile-sub{text-align:center;color:var(--green);font-size:11px;margin:4px 0 18px}
+.field{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:11px}
+.field label{font-size:10px;color:var(--muted);display:block;margin-bottom:6px;font-weight:700;letter-spacing:.8px}
+.field input,.field textarea{width:100%;background:transparent;font-size:12px;resize:none}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.preset-chip{padding:6px 10px;border-radius:999px;background:#ffffff0b;border:1px solid var(--line);font-size:11px;color:#d6def2}
+.preset-chip:hover{background:var(--soft);color:var(--pink2);border-color:#f45caa45}
 .primary-btn,.danger-btn,.secondary-btn{width:100%;padding:12px;border-radius:12px;font-weight:700;font-size:12px;margin-top:8px}
 .primary-btn{background:linear-gradient(120deg,var(--pink),var(--purple));color:white}
 .secondary-btn{background:#ffffff12;color:var(--text);border:1px solid var(--line)}
@@ -142,31 +192,75 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .context-menu button i{width:22px}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:linear-gradient(120deg,var(--pink),var(--purple));padding:12px 20px;border-radius:12px;color:white;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 10px 30px #0006}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-bottom-nav{display:none}
 @media(max-width:1050px){.app{grid-template-columns:65px 275px minmax(0,1fr)}.topbar{padding:0 14px}.system-widget{gap:8px;padding:7px 10px}}
-@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.contacts{height:100dvh;border:0}.main{display:none;position:fixed;inset:0;width:100%;height:100dvh;z-index:60}body.chat-open .main{display:flex}body.chat-open .contacts{display:none}.mobile-back{display:grid;width:35px;height:35px;border-radius:11px;place-items:center;background:#ffffff0c;margin-right:2px}.system-widget{display:none}.topbar{height:66px;padding:0 11px}.chat-scroll{padding:17px 12px}.msg-row{max-width:90%}.composer-wrap{padding:9px 10px 13px}.drawer{width:100%;right:-100%;z-index:80}}
+@media(max-width:850px){
+ .app{grid-template-columns:1fr;height:calc(100dvh - 58px)}
+ .sidebar{display:none}
+ .contacts{height:calc(100dvh - 58px);border:0}
+ .main{display:none;position:fixed;inset:0;width:100%;height:calc(100dvh - 58px);z-index:60}
+ body.chat-open .main{display:flex}
+ body.chat-open .contacts{display:none}
+ .mobile-back{display:grid;width:35px;height:35px;border-radius:11px;place-items:center;background:#ffffff0c;margin-right:2px}
+ .system-widget{display:none}
+ .topbar{height:66px;padding:0 11px}
+ .chat-scroll,.feed-scroll{padding:16px 12px}
+ .msg-row{max-width:90%}
+ .composer-wrap{padding:9px 10px 13px}
+ .drawer{width:100%;right:-100%;z-index:80}
+ .mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:58px;background:#0c1120f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:90;justify-content:space-around;align-items:center}
+ .m-nav-btn{flex:1;height:100%;background:transparent;color:#8995ae;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .m-nav-btn.active{color:var(--pink2)}
+}
 </style>
 </head>
 <body>
 <div class="app">
  <aside class="sidebar">
   <div class="brand">V</div>
-  <nav class="nav-list"><button class="nav-btn active"><i class="fa-regular fa-comments"></i></button></nav>
+  <nav class="nav-list">
+   <button class="nav-btn active" id="sideNavChat" title="Chats" onclick="switchSection('chat')"><i class="fa-regular fa-comments"></i></button>
+   <button class="nav-btn" id="sideNavFeed" title="Public Photos" onclick="switchSection('feed')"><i class="fa-regular fa-images"></i></button>
+  </nav>
   <div class="nav-spacer"></div>
   <div style="text-align:center"><div class="side-profile" id="myAvatarSide" onclick="toggleProfile()">V</div></div>
  </aside>
+
  <aside class="contacts">
-  <div class="contact-head"><div class="eyebrow">YOUR WORLD ✦</div><div class="heading-row"><h1>Messages</h1></div></div>
+  <div class="contact-head">
+   <div class="eyebrow">YOUR WORLD ✦</div>
+   <div class="heading-row">
+    <h1>Messages</h1>
+    <button class="mini-pill-btn" onclick="toggleProfile()" title="Profile"><i class="fa-regular fa-user"></i> Profile</button>
+   </div>
+  </div>
+  <div class="my-status-banner" onclick="toggleProfile()">
+   <div class="banner-left">
+    <span class="banner-dot"></span>
+    <div style="min-width:0">
+     <div class="banner-text" id="bannerName">Connecting...</div>
+     <div class="banner-sub" id="bannerStatus">Tap to edit profile & status</div>
+    </div>
+   </div>
+   <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--muted)"></i>
+  </div>
   <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" placeholder="Search people..." oninput="filterContacts()"></div>
-  <div class="contact-list" id="contactList"><div class="list-caption">ONLINE CONTACTS</div><div class="no-contacts">Connecting to VIOX...</div></div>
+  <div class="filter-tabs">
+   <button class="tab-btn active" id="tabOnline" onclick="setContactTab('online')">Online</button>
+   <button class="tab-btn" id="tabAll" onclick="setContactTab('all')">All People</button>
+  </div>
+  <div class="contact-list" id="contactList"><div class="list-caption">ONLINE CONTACTS</div><div class="empty-card"><h3>Connecting to VIOX...</h3><p>Syncing live contacts and presence.</p></div></div>
  </aside>
+
  <main class="main" id="mainChat">
   <header class="topbar">
    <div class="top-left">
     <button class="mobile-back" onclick="backToContacts()"><i class="fa-solid fa-arrow-left"></i></button>
     <div class="avatar top-avatar" id="topAvatar">?</div>
-    <div style="min-width:0"><div class="top-name" id="topName">Welcome to VIOX</div><div class="top-status" id="topStatus">✦ Select a contact</div></div>
+    <div style="min-width:0"><div class="top-name" id="topName">Welcome to VIOX</div><div class="top-status" id="topStatus">✦ Select a contact or open Public Feed</div></div>
    </div>
    <div class="top-actions">
+    <button class="mini-pill-btn" id="topFeedBtn" onclick="switchSection('feed')"><i class="fa-regular fa-images"></i> Public Feed</button>
     <div class="system-widget"><div class="sys-item" id="sysTime">--:--</div><div class="sys-item"><div class="battery-bar"><div class="battery-fill" id="batFill"></div></div><span id="batText">--%</span></div></div>
     <button class="top-action" onclick="startCall(false)"><i class="fa-solid fa-phone"></i></button>
     <button class="top-action" onclick="startCall(true)"><i class="fa-solid fa-video"></i></button>
@@ -174,7 +268,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <button class="top-action" onclick="toggleProfile()"><i class="fa-regular fa-user"></i></button>
    </div>
   </header>
-  <section class="chat-scroll" id="chatScroll"><div class="empty-chat"><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h2>Welcome to VIOX</h2><p>Select an online contact to start chatting.</p></div></section>
+
+  <!-- CHAT VIEW -->
+  <section class="chat-scroll" id="chatScroll"><div class="empty-chat"><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h2>Welcome to VIOX</h2><p>Select a contact from the list to chat, or tap Public Feed to share photos with everyone.</p></div></section>
   <div class="typing-indicator" id="typingIndicator">Typing <div class="typing-dots"><span></span><span></span><span></span></div></div>
   <div class="composer-wrap" id="composerWrap" style="display:none">
    <div class="reply-preview" id="replyPreview"><span id="replyText">Replying...</span><button onclick="cancelReply()"><i class="fa-solid fa-xmark"></i></button></div>
@@ -185,17 +281,64 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    </div>
    <div class="composer-hint">ENTER TO SEND</div>
   </div>
+
+  <!-- PUBLIC PHOTO FEED VIEW (Facebook-style) -->
+  <section class="feed-scroll" id="feedView" style="display:none">
+   <div class="feed-container">
+    <div class="create-post-card">
+     <div class="eyebrow" style="margin-bottom:8px">PUBLIC PHOTO POST ✦</div>
+     <div class="create-post-top">
+      <div class="avatar" id="feedMyAvatar">V</div>
+      <textarea id="postCaptionInput" maxlength="500" placeholder="Share a photo or moment with everyone on VIOX..."></textarea>
+     </div>
+     <div class="post-preview-box" id="postPreviewBox">
+      <img id="postPreviewImg" alt="Preview">
+      <button type="button" class="remove-photo-btn" onclick="clearSelectedPhoto()"><i class="fa-solid fa-xmark"></i></button>
+     </div>
+     <div class="create-post-footer">
+      <label class="photo-pick-label" for="postPhotoInput">
+       <i class="fa-solid fa-camera"></i> Choose Photo
+      </label>
+      <input type="file" id="postPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoSelected(event)">
+      <button type="button" class="post-submit-btn" id="publishPostBtn" onclick="publishPublicPost()">
+       <i class="fa-solid fa-globe"></i> Share Publicly
+      </button>
+     </div>
+    </div>
+    <div id="publicFeedList"><div class="empty-card"><h3>Loading public photos...</h3><p>Fetching community posts.</p></div></div>
+   </div>
+  </section>
+
+  <!-- PROFILE & STATUS DRAWER -->
   <aside class="drawer" id="profilePanel">
-   <div class="drawer-head"><div><div class="eyebrow">ACCOUNT</div><div class="drawer-title">My Profile</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="drawer-head"><div><div class="eyebrow">PROFILE & STATUS</div><div class="drawer-title">My Account</div></div><button class="icon-btn" onclick="toggleProfile()"><i class="fa-solid fa-xmark"></i></button></div>
    <div class="profile-cover"><div class="profile-big" id="myAvatarRight">V</div></div>
-   <div class="profile-name" id="myNameRight">User</div><div class="profile-sub">● Account</div>
-   <div class="field"><label>YOUR STATUS</label><input id="statusInput" maxlength="60" placeholder="What's on your mind?"></div>
-   <button class="primary-btn" onclick="saveStatus()">Save Status</button>
+   <div class="profile-name" id="myNameRight">User</div><div class="profile-sub">● Public Profile</div>
+
+   <div class="field"><label>DISPLAY NAME</label><input id="profileNameInput" maxlength="35" placeholder="Your name"></div>
+   <div class="field"><label>BIO / ABOUT ME</label><textarea id="bioInput" rows="2" maxlength="140" placeholder="Write a short bio..."></textarea></div>
+   <div class="field"><label>CURRENT STATUS</label><input id="statusInput" maxlength="60" placeholder="What's on your mind?"></div>
+
+   <div class="preset-row">
+    <button type="button" class="preset-chip" onclick="applyStatusPreset('Available ✨')">Available ✨</button>
+    <button type="button" class="preset-chip" onclick="applyStatusPreset('Coding 💻')">Coding 💻</button>
+    <button type="button" class="preset-chip" onclick="applyStatusPreset('Music vibe 🎵')">Music vibe 🎵</button>
+    <button type="button" class="preset-chip" onclick="applyStatusPreset('Chilling 😎')">Chilling 😎</button>
+    <button type="button" class="preset-chip" onclick="applyStatusPreset('Busy ⏳')">Busy ⏳</button>
+   </div>
+
+   <button class="primary-btn" onclick="saveProfileAndStatus()">Save Profile & Status</button>
    <button class="secondary-btn" id="notifPermBtn" onclick="requestNotifPermissionManual()">Enable Notifications</button>
-   <button class="danger-btn" onclick="doLogout()" style="margin-top:30px">Sign Out</button>
+   <button class="danger-btn" onclick="doLogout()" style="margin-top:24px">Sign Out</button>
   </aside>
  </main>
 </div>
+
+<nav class="mobile-bottom-nav">
+ <button type="button" class="m-nav-btn active" id="mNavChat" onclick="switchSection('chat')"><i class="fa-regular fa-comments"></i><span>Chats</span></button>
+ <button type="button" class="m-nav-btn" id="mNavFeed" onclick="switchSection('feed')"><i class="fa-regular fa-images"></i><span>Public Feed</span></button>
+ <button type="button" class="m-nav-btn" onclick="toggleProfile()"><i class="fa-regular fa-user"></i><span>Profile</span></button>
+</nav>
 
 <div class="call-overlay" id="callOverlay">
  <video id="remoteVideo" autoplay playsinline></video>
@@ -240,11 +383,43 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 const ui=id=>document.getElementById(id);
 let selectedMsgText='', selectedMsgId=null, selectedMsgSender=null, replyData=null;
 window.activeChatName='';
+window.contactTabMode='online';
+window.currentSection='chat';
 window.showToast=msg=>{ const t=ui('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500); };
 window.toggleProfile=()=>ui('profilePanel').classList.toggle('open');
 window.backToContacts=()=>document.body.classList.remove('chat-open');
 window.closeModal=id=>ui(id).classList.remove('show');
 window.overlayClose=(e,id)=>{if(e.target.id===id)closeModal(id)};
+window.applyStatusPreset=txt=>{ ui('statusInput').value=txt; };
+
+window.switchSection=mode=>{
+ window.currentSection=mode;
+ const isFeed = mode === 'feed';
+ ui('chatScroll').style.display = isFeed ? 'none' : 'flex';
+ ui('feedView').style.display = isFeed ? 'flex' : 'none';
+ ui('composerWrap').style.display = (!isFeed && window.hasActiveChat) ? 'block' : 'none';
+ ui('typingIndicator').style.display = 'none';
+ ui('sideNavChat').classList.toggle('active', !isFeed);
+ ui('sideNavFeed').classList.toggle('active', isFeed);
+ ui('mNavChat').classList.toggle('active', !isFeed);
+ ui('mNavFeed').classList.toggle('active', isFeed);
+ if(isFeed){
+  document.body.classList.add('chat-open');
+  ui('topName').textContent = 'Public Photo Feed';
+  ui('topAvatar').textContent = '✦';
+  ui('topStatus').textContent = '● Public photos shared by VIOX users';
+  ui('topStatus').style.color = 'var(--pink2)';
+ } else if(typeof window.restoreChatHeader === 'function'){
+  window.restoreChatHeader();
+ }
+};
+
+window.setContactTab=mode=>{
+ window.contactTabMode=mode;
+ ui('tabOnline').classList.toggle('active',mode==='online');
+ ui('tabAll').classList.toggle('active',mode==='all');
+ if(typeof window.renderContactsExternal==='function') window.renderContactsExternal();
+};
 function updateClock(){ ui('sysTime').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
 updateClock(); setInterval(updateClock,1000);
 if(navigator.getBattery){ navigator.getBattery().then(b=>{ const update=()=>{ const l=Math.round(b.level*100); ui('batFill').style.width=l+'%'; ui('batFill').style.background=l<20?'#ff617b':'var(--green)'; ui('batText').textContent=l+'%'; }; update(); b.addEventListener('levelchange',update); }); }
@@ -394,17 +569,18 @@ import { ref,set,push,onValue,onChildAdded,onDisconnect,get,update,remove } from
 
 const $=id=>document.getElementById(id);
 let me=null, activeChatUid=null, activeChatId=null;
-let unsubMsgs=null, unsubTyping=null, unsubPresence=null, unsubIncomingList=null;
-let peers={}, presenceRef=null;
+window.hasActiveChat = false;
+let unsubMsgs=null, unsubTyping=null, unsubPresence=null, unsubUsers=null, unsubPosts=null, unsubIncomingList=null;
+let peers={}, allUsers={}, presenceRef=null;
 const typingTimersByChat=new Map();
 const notifiedMsgIds=new Set();
 const notifiedCallIds=new Set();
+let selectedPostPhotoData = '';
 
 const CALL_TTL_MS = 60000;
 const STALE_SWEEP_MS = 30000;
 let staleSweepInterval = null;
 
-// Configure TURN_ENDPOINT on your backend to return { iceServers: [...] } with short-lived credentials.
 const TURN_ENDPOINT = '';
 const FALLBACK_ICE_SERVERS = [
  { urls: ['stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }
@@ -478,6 +654,36 @@ function ensureRemoteAudio(){
 function safeText(value){ return String(value??''); }
 function makeElement(tag,className,text){ const el=document.createElement(tag); if(className)el.className=className; if(text!==undefined)el.textContent=safeText(text); return el; }
 
+function syncProfileUI(name, status, bio){
+ const init = (name || 'U').charAt(0).toUpperCase();
+ $('myAvatarSide').textContent = init;
+ $('myAvatarRight').textContent = init;
+ $('feedMyAvatar').textContent = init;
+ $('myNameRight').textContent = name;
+ $('bannerName').textContent = name;
+ $('profileNameInput').value = name;
+ $('statusInput').value = status;
+ $('bioInput').value = bio;
+ $('bannerStatus').textContent = bio ? `${status} • ${bio}` : status;
+}
+
+window.restoreChatHeader = () => {
+ if(activeChatUid && window.activeChatName){
+  const isOnline = Boolean(peers[activeChatUid]?.online);
+  $('topName').textContent = window.activeChatName;
+  $('topAvatar').textContent = window.activeChatName.charAt(0).toUpperCase();
+  $('topStatus').textContent = isOnline ? '● '+(peers[activeChatUid]?.status||'Online') : '○ Offline';
+  $('topStatus').style.color = isOnline ? 'var(--green)' : 'var(--muted)';
+  $('composerWrap').style.display = 'block';
+ } else {
+  $('topName').textContent = 'Welcome to VIOX';
+  $('topAvatar').textContent = '?';
+  $('topStatus').textContent = '✦ Select a contact or open Public Feed';
+  $('topStatus').style.color = 'var(--green)';
+  $('composerWrap').style.display = 'none';
+ }
+};
+
 function clearChatTypingTimer(chatId, resetRemoteState=false){
  if(!chatId) return;
  if(typingTimersByChat.has(chatId)){
@@ -495,27 +701,246 @@ onAuthStateChanged(auth, async user=>{
   location.href='login.html';
   return;
  }
- me={ uid:user.uid, name:user.displayName||'User', initial:(user.displayName||'U').charAt(0).toUpperCase() };
- $('myAvatarSide').textContent=me.initial; $('myAvatarRight').textContent=me.initial; $('myNameRight').textContent=me.name;
+ const profileSnap=await get(ref(db,'viox_new/users/'+user.uid));
+ const pVal = profileSnap.exists() ? profileSnap.val() : {};
+ const savedName = safeText(pVal.name || user.displayName || 'User').trim() || 'User';
+ const savedStatus = safeText(pVal.status || 'Available ✨').trim() || 'Available ✨';
+ const savedBio = safeText(pVal.bio || '').trim();
+
+ me={ uid:user.uid, name:savedName, status:savedStatus, bio:savedBio, initial:savedName.charAt(0).toUpperCase() };
+ syncProfileUI(me.name, me.status, me.bio);
+
+ await update(ref(db,'viox_new/users/'+me.uid),{ name:me.name, status:me.status, bio:me.bio });
 
  promptNotificationPermissionOnce();
-
- const profileSnap=await get(ref(db,'viox_new/users/'+me.uid));
- if(profileSnap.exists() && profileSnap.val().status) $('statusInput').value=profileSnap.val().status;
 
  presenceRef=ref(db,'viox_new/presence/'+me.uid);
  onValue(ref(db,'.info/connected'),async snap=>{
   if(snap.val()!==true || !me)return;
   await onDisconnect(presenceRef).set({ name:me.name,online:false,status:'Offline' });
-  await set(presenceRef,{ name:me.name,online:true,status:$('statusInput').value||'Available' });
+  await set(presenceRef,{ name:me.name,online:true,status:me.status });
  });
+
+ if(unsubUsers)unsubUsers();
+ unsubUsers=onValue(ref(db,'viox_new/users'),snap=>{ allUsers=snap.val()||{}; renderContacts(); });
 
  if(unsubPresence)unsubPresence();
  unsubPresence=onValue(ref(db,'viox_new/presence'),snap=>{ peers=snap.val()||{}; renderContacts(); });
 
+ listenForPublicPosts();
  listenForIncomingCalls();
  startStaleCallSweeper();
 });
+
+window.saveProfileAndStatus=async()=>{
+ if(!me)return;
+ const newName = ($('profileNameInput').value.trim() || me.name).slice(0,35);
+ const newStatus = ($('statusInput').value.trim() || 'Available ✨').slice(0,60);
+ const newBio = $('bioInput').value.trim().slice(0,140);
+ me.name = newName;
+ me.status = newStatus;
+ me.bio = newBio;
+ me.initial = newName.charAt(0).toUpperCase();
+ syncProfileUI(me.name, me.status, me.bio);
+ try{
+  await update(ref(db,'viox_new/users/'+me.uid),{ name:newName, status:newStatus, bio:newBio });
+  await update(ref(db,'viox_new/presence/'+me.uid),{ name:newName, online:true, status:newStatus });
+  showToast('Profile & Status saved ✨');
+ }catch(e){
+  showToast('Could not save profile');
+ }
+};
+
+/* ===================== PUBLIC PHOTO FEED (FACEBOOK STYLE) ===================== */
+window.handlePhotoSelected = (event) => {
+ const file = event.target.files && event.target.files[0];
+ if(!file) return;
+ if(!file.type.startsWith('image/')){
+  showToast('Please choose an image file');
+  return;
+ }
+ const reader = new FileReader();
+ reader.onload = () => {
+  const img = new Image();
+  img.onload = () => {
+   const canvas = document.createElement('canvas');
+   const maxSide = 900;
+   let w = img.width, h = img.height;
+   if(w > maxSide || h > maxSide){
+    if(w > h){ h = Math.round((h * maxSide) / w); w = maxSide; }
+    else { w = Math.round((w * maxSide) / h); h = maxSide; }
+   }
+   canvas.width = w;
+   canvas.height = h;
+   const ctx = canvas.getContext('2d');
+   ctx.drawImage(img, 0, 0, w, h);
+   selectedPostPhotoData = canvas.toDataURL('image/jpeg', 0.72);
+   $('postPreviewImg').src = selectedPostPhotoData;
+   $('postPreviewBox').style.display = 'block';
+  };
+  img.src = reader.result;
+ };
+ reader.readAsDataURL(file);
+};
+
+window.clearSelectedPhoto = () => {
+ selectedPostPhotoData = '';
+ $('postPhotoInput').value = '';
+ $('postPreviewImg').src = '';
+ $('postPreviewBox').style.display = 'none';
+};
+
+window.publishPublicPost = async () => {
+ if(!me) return showToast('Sign in first');
+ const caption = $('postCaptionInput').value.trim();
+ if(!caption && !selectedPostPhotoData){
+  return showToast('Add a photo or caption first');
+ }
+ const btn = $('publishPostBtn');
+ btn.disabled = true;
+ try{
+  await push(ref(db,'viox_new/posts'),{
+   authorUid: me.uid,
+   authorName: me.name,
+   authorStatus: me.status || 'Available ✨',
+   caption,
+   photo: selectedPostPhotoData || '',
+   ts: Date.now(),
+   likes: {},
+   comments: {}
+  });
+  $('postCaptionInput').value = '';
+  window.clearSelectedPhoto();
+  showToast('Photo shared publicly 🌍');
+ }catch(e){
+  showToast('Failed to share post');
+ }finally{
+  btn.disabled = false;
+ }
+};
+
+function listenForPublicPosts(){
+ if(unsubPosts){ unsubPosts(); unsubPosts=null; }
+ unsubPosts = onValue(ref(db,'viox_new/posts'), snap => {
+  const listEl = $('publicFeedList');
+  listEl.replaceChildren();
+  const raw = snap.val() || {};
+  const posts = Object.entries(raw).sort((a,b) => (b[1].ts||0) - (a[1].ts||0));
+
+  if(posts.length === 0){
+   const empty = makeElement('div','empty-card');
+   empty.append(
+    makeElement('div','empty-card-icon','📷'),
+    makeElement('h3','','No public photos yet'),
+    makeElement('p','','Be the first to share a photo with everyone on VIOX.')
+   );
+   listEl.appendChild(empty);
+   return;
+  }
+
+  posts.forEach(([postId, post]) => {
+   const card = makeElement('article','post-card');
+   const authorName = safeText(post.authorName || 'User');
+   const likesObj = post.likes || {};
+   const likeCount = Object.keys(likesObj).length;
+   const isLiked = Boolean(me && likesObj[me.uid]);
+   const commentsArr = Object.values(post.comments || {});
+
+   const head = makeElement('div','post-head');
+   const aWrap = makeElement('div','post-author-wrap');
+   const av = makeElement('div','avatar',authorName.charAt(0).toUpperCase());
+   const info = makeElement('div');
+   info.append(
+    makeElement('div','post-author',authorName),
+    makeElement('div','post-time',`${safeText(post.authorStatus || '')} • ${new Date(post.ts||Date.now()).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}`)
+   );
+   aWrap.append(av, info);
+   head.append(aWrap, makeElement('span','public-badge','Public'));
+   card.appendChild(head);
+
+   if(post.caption){
+    card.appendChild(makeElement('div','post-caption',post.caption));
+   }
+   if(post.photo){
+    const img = document.createElement('img');
+    img.className = 'post-img';
+    img.src = post.photo;
+    img.alt = `${authorName}'s photo`;
+    card.appendChild(img);
+   }
+
+   const actions = makeElement('div','post-actions');
+   const likeBtn = makeElement('button','post-act-btn'+(isLiked?' liked':''));
+   likeBtn.type = 'button';
+   likeBtn.innerHTML = `<i class="${isLiked?'fa-solid':'fa-regular'} fa-heart"></i> <span>${likeCount}</span>`;
+   likeBtn.onclick = () => togglePostLike(postId, isLiked);
+
+   const commentToggleBtn = makeElement('button','post-act-btn');
+   commentToggleBtn.type = 'button';
+   commentToggleBtn.innerHTML = `<i class="fa-regular fa-comment"></i> <span>${commentsArr.length} Comments</span>`;
+
+   const commentsBox = makeElement('div','comments-box');
+   commentToggleBtn.onclick = () => commentsBox.classList.toggle('open');
+
+   actions.append(likeBtn, commentToggleBtn);
+   if(me && post.authorUid === me.uid){
+    const delBtn = makeElement('button','post-act-btn');
+    delBtn.type = 'button';
+    delBtn.style.marginLeft = 'auto';
+    delBtn.style.color = '#ff7d8e';
+    delBtn.innerHTML = '<i class="fa-regular fa-trash-can"></i>';
+    delBtn.onclick = () => deletePublicPost(postId);
+    actions.appendChild(delBtn);
+   }
+   card.appendChild(actions);
+
+   commentsArr.forEach(c => {
+    const item = makeElement('div','comment-item');
+    item.append(makeElement('b','',safeText(c.authorName||'User')+':'), document.createTextNode(safeText(c.text||'')));
+    commentsBox.appendChild(item);
+   });
+
+   const cForm = makeElement('form','comment-form');
+   const cInp = document.createElement('input');
+   cInp.placeholder = 'Write a public comment...';
+   cInp.maxLength = 250;
+   const cSend = makeElement('button','','Post');
+   cSend.type = 'submit';
+   cForm.onsubmit = async (e) => {
+    e.preventDefault();
+    if(!me) return;
+    const txt = cInp.value.trim();
+    if(!txt) return;
+    cInp.value = '';
+    commentsBox.classList.add('open');
+    await push(ref(db,`viox_new/posts/${postId}/comments`),{
+     authorUid: me.uid,
+     authorName: me.name,
+     text: txt,
+     ts: Date.now()
+    }).catch(()=>showToast('Comment failed'));
+   };
+   cForm.append(cInp, cSend);
+   commentsBox.appendChild(cForm);
+   card.appendChild(commentsBox);
+
+   listEl.appendChild(card);
+  });
+ });
+}
+
+async function togglePostLike(postId, currentlyLiked){
+ if(!me) return;
+ const target = ref(db,`viox_new/posts/${postId}/likes/${me.uid}`);
+ if(currentlyLiked) await remove(target).catch(()=>{});
+ else await set(target, true).catch(()=>{});
+}
+
+async function deletePublicPost(postId){
+ if(!me) return;
+ if(!confirm('Delete this public photo post?')) return;
+ await remove(ref(db,`viox_new/posts/${postId}`)).then(()=>showToast('Post deleted')).catch(()=>showToast('Failed'));
+}
 
 function startStaleCallSweeper(){
  if(staleSweepInterval) clearInterval(staleSweepInterval);
@@ -539,26 +964,91 @@ function startStaleCallSweeper(){
  }, STALE_SWEEP_MS);
 }
 
-function renderContacts(){
- const list=$('contactList'); list.replaceChildren();
- list.appendChild(makeElement('div','list-caption','ONLINE CONTACTS'));
- const query=$('searchInput').value.trim().toLowerCase();
- const entries=Object.entries(peers).filter(([uid,p])=> p && p.online && uid!==me?.uid && safeText(p.name||'User').toLowerCase().includes(query) );
+function buildMergedContacts(){
+ const map = new Map();
+ Object.entries(allUsers || {}).forEach(([uid, u]) => {
+  if (!u || uid === me?.uid) return;
+  map.set(uid, {
+   uid,
+   name: safeText(u.name || 'User'),
+   status: safeText(u.status || 'Available'),
+   online: false
+  });
+ });
+ Object.entries(peers || {}).forEach(([uid, p]) => {
+  if (!p || uid === me?.uid) return;
+  const prev = map.get(uid) || { uid, name: safeText(p.name || 'User'), status: 'Available', online: false };
+  map.set(uid, {
+   uid,
+   name: safeText(p.name || prev.name || 'User'),
+   status: safeText(p.status || prev.status || (p.online ? 'Online now' : 'Offline')),
+   online: Boolean(p.online)
+  });
+ });
+ return Array.from(map.values());
+}
 
- if(entries.length===0){ list.appendChild(makeElement('div','no-contacts', query?'No contacts match your search.':'No one else is online right now.')); return; }
- entries.forEach(([uid,p])=>{
+function renderContacts(){
+ const list=$('contactList');
+ list.replaceChildren();
+
+ const mode = window.contactTabMode || 'online';
+ const query=$('searchInput').value.trim().toLowerCase();
+ const merged = buildMergedContacts().filter(item => {
+  const matchesQuery = item.name.toLowerCase().includes(query) || item.status.toLowerCase().includes(query);
+  if (!matchesQuery) return false;
+  return mode === 'all' ? true : item.online;
+ });
+
+ const caption = makeElement('div','list-caption');
+ caption.append(
+  makeElement('span','', mode === 'all' ? 'ALL PEOPLE' : 'ONLINE CONTACTS'),
+  makeElement('span','', String(merged.length))
+ );
+ list.appendChild(caption);
+
+ if(merged.length===0){
+  const card = makeElement('div','empty-card');
+  const iconBox = makeElement('div','empty-card-icon');
+  iconBox.innerHTML = mode === 'all' ? '<i class="fa-regular fa-user"></i>' : '<i class="fa-solid fa-sparkles"></i>';
+  const title = makeElement('h3','', query ? 'No matching people' : (mode === 'all' ? 'No other users yet' : 'Quiet right now'));
+  const desc = makeElement('p','', query
+   ? 'Try another name or switch to All People.'
+   : (mode === 'all' ? 'Invite a friend to sign in to VIOX and connect.' : 'No one is online right now. Check All People or open Public Feed.'));
+
+  const actions = makeElement('div','empty-card-actions');
+  if (mode === 'online') {
+   const allBtn = makeElement('button','pill-action','Show All People');
+   allBtn.type = 'button';
+   allBtn.onclick = () => window.setContactTab('all');
+   actions.appendChild(allBtn);
+  }
+  const feedBtn = makeElement('button','pill-ghost','Public Feed');
+  feedBtn.type = 'button';
+  feedBtn.onclick = () => window.switchSection('feed');
+  actions.appendChild(feedBtn);
+
+  card.append(iconBox, title, desc, actions);
+  list.appendChild(card);
+  return;
+ }
+
+ merged.forEach(p=>{
   const name=safeText(p.name||'User');
-  const contact=makeElement('div','contact'+(activeChatUid===uid?' active':''));
-  contact.dataset.uid=uid;
-  const avatar=makeElement('div','avatar',name.charAt(0).toUpperCase()); avatar.appendChild(makeElement('span','online-dot'));
-  const info=makeElement('div','c-info'); info.appendChild(makeElement('div','c-name',name)); info.appendChild(makeElement('div','c-msg',p.status||'Online now'));
+  const contact=makeElement('div','contact'+(activeChatUid===p.uid?' active':''));
+  contact.dataset.uid=p.uid;
+  const avatar=makeElement('div','avatar'+(p.online?'':' offline-av'),name.charAt(0).toUpperCase());
+  avatar.appendChild(makeElement('span',p.online?'online-dot':'offline-dot'));
+  const info=makeElement('div','c-info');
+  info.appendChild(makeElement('div','c-name',name));
+  info.appendChild(makeElement('div','c-msg',p.online ? (p.status||'Online now') : 'Offline'));
   contact.append(avatar,info);
-  contact.addEventListener('click',()=>openChat(uid,name));
+  contact.addEventListener('click',()=>openChat(p.uid,name));
   list.appendChild(contact);
  });
 }
+window.renderContactsExternal = renderContacts;
 window.filterContacts=()=>renderContacts();
-window.saveStatus=async()=>{ if(!me)return; const status=$('statusInput').value.trim()||'Available'; await update(ref(db,'viox_new/users/'+me.uid),{status}); await update(ref(db,'viox_new/presence/'+me.uid),{status}); showToast('Status updated ✨'); };
 
 window.handleTyping=()=>{
  if(!activeChatId||!me)return;
@@ -574,22 +1064,22 @@ window.handleTyping=()=>{
 
 window.openChat=(uid,name)=>{
  if(!me) return;
- if(activeChatUid === uid && document.body.classList.contains('chat-open')) return;
-
  if(activeChatId) clearChatTypingTimer(activeChatId, true);
 
  if(unsubMsgs){unsubMsgs();unsubMsgs=null;}
  if(unsubTyping){unsubTyping();unsubTyping=null;}
  activeChatUid=uid; window.activeChatName=name;
+ window.hasActiveChat = true;
 
  const ids=[me.uid,uid].sort();
  activeChatId=ids[0]+'_'+ids[1];
  const initialLoadTs = Date.now();
 
- $('topName').textContent=name; $('topAvatar').textContent=name.charAt(0).toUpperCase(); $('topStatus').textContent='● '+(peers[uid]?.status||'Online');
- $('composerWrap').style.display='block'; $('typingIndicator').style.display='none';
  $('chatScroll').replaceChildren(); $('chatScroll').appendChild(makeElement('div','date-divider','CONVERSATION'));
- document.body.classList.add('chat-open'); renderContacts();
+ document.body.classList.add('chat-open');
+ renderContacts();
+ window.switchSection('chat');
+ window.restoreChatHeader();
 
  const chatRef=ref(db,'viox_new/chats/'+activeChatId);
  unsubMsgs=onValue(chatRef,snap=>{
@@ -622,7 +1112,10 @@ window.openChat=(uid,name)=>{
   });
   scrollBox.scrollTop=scrollBox.scrollHeight;
  });
- unsubTyping=onValue(ref(db,'viox_new/typing/'+activeChatId),snap=>{ const typing=snap.val()||{}; $('typingIndicator').style.display=typing[activeChatUid]===true?'block':'none'; });
+ unsubTyping=onValue(ref(db,'viox_new/typing/'+activeChatId),snap=>{
+  const typing=snap.val()||{};
+  $('typingIndicator').style.display=(window.currentSection==='chat' && typing[activeChatUid]===true)?'block':'none';
+ });
 };
 
 window.deleteMsg=async()=>{
@@ -660,6 +1153,8 @@ window.doLogout=async()=>{
   if(unsubMsgs){unsubMsgs();unsubMsgs=null;}
   if(unsubTyping){unsubTyping();unsubTyping=null;}
   if(unsubPresence){unsubPresence();unsubPresence=null;}
+  if(unsubUsers){unsubUsers();unsubUsers=null;}
+  if(unsubPosts){unsubPosts();unsubPosts=null;}
   if(unsubIncomingList){unsubIncomingList();unsubIncomingList=null;}
   await signOut(auth);
   location.href='login.html';
